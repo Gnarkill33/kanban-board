@@ -1,14 +1,13 @@
-import { useState } from "react"
-import styles from "./Quotes.module.css"
-import { useGetQuotesQuery } from "./quotesApiSlice"
+import styles from './Quotes.module.css'
+import { useGetQuotesQuery } from './quotesApiSlice'
+import { useState } from 'react'
 
 const options = [5, 10, 20, 30]
 
 export const Quotes = () => {
   const [numberOfQuotes, setNumberOfQuotes] = useState(10)
 
-  const { data, isError, isLoading, isSuccess } =
-    useGetQuotesQuery(numberOfQuotes)
+  const { data, isError, isLoading, isSuccess } = useGetQuotesQuery(numberOfQuotes)
 
   if (isError) {
     return (
@@ -38,7 +37,10 @@ export const Quotes = () => {
           }}
         >
           {options.map(option => (
-            <option key={option} value={option}>
+            <option
+              key={option}
+              value={option}
+            >
               {option}
             </option>
           ))}

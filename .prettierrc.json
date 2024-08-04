@@ -8,6 +8,7 @@
   "singleQuote": true,
   "bracketSpacing": true,
   "jsxSingleQuote": true,
+  "singleAttributePerLine": true,
   "bracketSameLine": false,
   "endOfLine": "lf"
 }

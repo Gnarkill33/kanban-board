@@ -1,4 +1,4 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
 interface Quote {
   id: number
@@ -14,13 +14,13 @@ interface QuotesApiResponse {
 }
 
 export const quotesApiSlice = createApi({
-  baseQuery: fetchBaseQuery({ baseUrl: "https://dummyjson.com/quotes" }),
-  reducerPath: "quotesApi",
-  tagTypes: ["Quotes"],
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com/quotes' }),
+  reducerPath: 'quotesApi',
+  tagTypes: ['Quotes'],
   endpoints: build => ({
     getQuotes: build.query<QuotesApiResponse, number>({
       query: (limit = 10) => `?limit=${limit}`,
-      providesTags: (result, error, id) => [{ type: "Quotes", id }],
+      providesTags: (result, error, id) => [{ type: 'Quotes', id }],
     }),
   }),
 })

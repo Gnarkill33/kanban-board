@@ -1,7 +1,7 @@
 // const font = {
 //   jakarta: {
 //     bold: {
-//       24: 
+//       24:
 //     }
 //   }
 // }
