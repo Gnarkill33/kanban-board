@@ -7,6 +7,9 @@ export default defineConfig({
   server: {
     open: true,
   },
+  define: {
+    __API_URL__: JSON.stringify('http://31.128.43.139/'),
+  },
   test: {
     globals: true,
     environment: 'jsdom',

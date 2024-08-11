@@ -2,6 +2,7 @@ import styled from 'styled-components'
 import './App.css'
 import { Quotes } from './features/quotes/Quotes'
 import logo from './logo.svg'
+import { getBoards } from './api/boards'
 
 const Title = styled.h1`
   font-size: 1.5em;
@@ -10,6 +11,7 @@ const Title = styled.h1`
 `
 
 const App = () => {
+  getBoards()
   return (
     <div className='App'>
       <Title> 123 </Title>
