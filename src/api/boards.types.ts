@@ -4,7 +4,8 @@ export interface IColumn {
   _id: string;
   name: string;
   tasks: ITask[];
-  __v: number;
+  __v: number
+
 }
 
 interface IData {
