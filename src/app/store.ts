@@ -1,16 +1,16 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit'
 import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
-import { quotesApiSlice } from '../features/quotes/quotesApiSlice'
+import { boardsApiSlice } from '../features/boards/boardsApiSlice'
 
-const rootReducer = combineSlices(quotesApiSlice)
+const rootReducer = combineSlices(boardsApiSlice)
 export type RootState = ReturnType<typeof rootReducer>
 
 export const makeStore = (preloadedState?: Partial<RootState>) => {
   const store = configureStore({
     reducer: rootReducer,
     middleware: getDefaultMiddleware => {
-      return getDefaultMiddleware().concat(quotesApiSlice.middleware)
+      return getDefaultMiddleware().concat(boardsApiSlice.middleware)
     },
     preloadedState,
   })

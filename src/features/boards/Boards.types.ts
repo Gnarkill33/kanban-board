@@ -1,4 +1,11 @@
-import { ITask } from "./tasks.types";
+export interface ITask {
+  _id: string;
+  title: string;
+  description: string;
+  subtasks: string[]; 
+  status: string;
+  __v: number;
+}
 
 export interface IColumn {
   _id: string;
@@ -15,7 +22,6 @@ interface IData {
   __v: number;
 }
 
-export interface IGetBoardsResponse {
+export interface BoardsApiResponse {
   data: IData;
 }
-

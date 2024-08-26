@@ -1,12 +1,4 @@
-// const font = {
-//   jakarta: {
-//     bold: {
-//       24:
-//     }
-//   }
-// }
-
-const color = {
+export const colors = {
   mainPurple: '#635FC7',
   mainPurpleHover: '#A8A4FF',
   black: '#000112',
@@ -19,9 +11,4 @@ const color = {
   white: '#FFFFFF',
   red: '#EA5555',
   redHover: '#FF9898',
-}
-
-export const vars = {
-  // font,
-  color,
 }
