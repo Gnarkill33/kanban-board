@@ -1,11 +1,26 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Route,
+} from "react-router-dom";
 import { Provider } from 'react-redux'
 import App from './App'
 import { store } from './app/store'
 import './index.css'
+import { Boards } from './features/boards/Boards';
 
 const container = document.getElementById('root')
+
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Boards />,
+    children: []
+  },
+]);
 
 if (container) {
   const root = createRoot(container)
@@ -13,6 +28,7 @@ if (container) {
   root.render(
     <React.StrictMode>
       <Provider store={store}>
+      <RouterProvider router={router} />
         <App />
       </Provider>
     </React.StrictMode>
