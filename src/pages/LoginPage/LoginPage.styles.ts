@@ -7,7 +7,6 @@ export const Container = styled.div`
   justify-content: center;
   background-color: ${colors.lightGrey};
 `
-
 export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -15,15 +14,10 @@ export const Wrapper = styled.div`
   width: 416px;
   gap: 10px;
 `
-export const Image = styled.img`
-  margin-bottom: 80px;
-  align-self: center;
-`
-
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
-  && button {
+  button {
     margin-top: 26px;
   }
 `

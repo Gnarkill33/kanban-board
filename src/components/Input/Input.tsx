@@ -1,7 +1,7 @@
-import { LabelContainer, InputContainer } from './InputForm.styles'
-import { IInput } from './InputForm.types'
+import { LabelContainer, InputContainer } from './Input.styles'
+import { IInputProps } from './Input.types'
 
-export const Input = ({ name, title, register, type, placeholder }: IInput) => {
+export const Input = ({ name, title, register, type, placeholder }: IInputProps) => {
   return (
     <LabelContainer id={`${name}`}>
       {title}

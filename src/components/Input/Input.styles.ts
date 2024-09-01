@@ -9,7 +9,6 @@ export const LabelContainer = styled.label`
   font-size: 12px;
   color: ${colors.mediumGrey};
 `
-
 export const InputContainer = styled.input`
   padding: 8px 16px;
   font-size: 13px;

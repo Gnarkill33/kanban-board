@@ -5,21 +5,20 @@ import { Provider } from 'react-redux'
 import App from './App'
 import { store } from './app/store'
 import './index.css'
-import { Boards } from './features/boards/Boards'
-import { AuthUser } from './features/authUser/AuthUser'
-import { AuthProvider } from './features/authProvider/AuthProvider'
+import { User } from './features'
+import { AuthProvider } from './providers'
 
 const container = document.getElementById('root')
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <Boards />,
+    element: <App />,
     children: [],
   },
   {
     path: '/login',
-    element: <AuthUser />,
+    element: <User />,
   },
 ])
 
@@ -32,7 +31,6 @@ if (container) {
         <AuthProvider>
           <RouterProvider router={router} />
         </AuthProvider>
-        {/* <App /> */}
       </Provider>
     </React.StrictMode>
   )

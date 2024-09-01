@@ -3,13 +3,12 @@ interface IUser {
   username: string
   email: string
 }
-
 export interface ILoginRequest {
   email: string
   password: string
 }
 
-export interface AuthUserApiResponse {
+export interface UserApiResponse {
   user: IUser
   access_token: string
 }

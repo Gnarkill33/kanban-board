@@ -1,12 +1,8 @@
 import { UseFormRegister } from 'react-hook-form'
+import { FormValues } from '../../models.ts/models'
 
-export interface FormValues {
-  username: string
-  password: string
-}
-
-export interface IInput {
-  name: 'username' | 'password'
+export interface IInputProps {
+  name: string
   title: string
   register: UseFormRegister<FormValues>
   type: string
