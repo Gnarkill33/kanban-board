@@ -4,7 +4,7 @@ import { BASE_URL } from '../../constants'
 import { UserApiResponse, ILoginRequest } from './User.types'
 
 export const authUserApiSlice = createApi({
-  baseQuery: axiosBaseQuery({ baseURL: BASE_URL, token: localStorage.getItem('token') || '' }),
+  baseQuery: axiosBaseQuery({ baseURL: BASE_URL }),
   reducerPath: 'authUserApi',
   tagTypes: ['AuthUser'],
   endpoints: build => ({

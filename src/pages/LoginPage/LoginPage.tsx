@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button, Input, Logo } from '../../components'
 import { useAppDispatch } from '../../app/hooks'
 import { useLoginUserMutation } from '../../features/user/userApiSlice'
-import { addAuthUser } from '../../features/user/authUser.slice'
+import { addAuthUser } from '../../features/user/userSlice'
 import { FormValues } from '../../models'
 import { Container, Wrapper, Form } from './LoginPage.styles'
 
@@ -37,7 +37,7 @@ export const LoginPage = () => {
   return (
     <Container>
       <Wrapper>
-        <Logo />
+        <Logo marginBottom='80px' />
         <Form onSubmit={handleSubmit(authData => sendAuth(authData))}>
           <Input
             title='E-mail'
@@ -55,7 +55,7 @@ export const LoginPage = () => {
           />
           <Button
             title='Войти'
-            htmlType='submit'
+            type='submit'
             isDisabled={isLoading}
           />
         </Form>
