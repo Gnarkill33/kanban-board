@@ -3,9 +3,9 @@ import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
 import { boardsApiSlice } from '../features/boards/boardsApiSlice'
 import { authUserApiSlice } from '../features/user/userApiSlice'
-import userReducer from './slice/authUser.slice'
+import userReducer from '../features/user/authUser.slice'
 
-const rootReducer = combineSlices(boardsApiSlice, authUserApiSlice, { userAuth: userReducer })
+const rootReducer = combineSlices(boardsApiSlice, authUserApiSlice, { user: userReducer })
 
 export type RootState = ReturnType<typeof rootReducer>
 

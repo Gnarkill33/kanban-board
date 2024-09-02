@@ -1,10 +1,10 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
 import { axiosBaseQuery } from '../../app/axiosBaseQuery'
-import { BASEURL } from '../../constants/constants'
+import { BASE_URL } from '../../constants'
 import { UserApiResponse, ILoginRequest } from './User.types'
 
 export const authUserApiSlice = createApi({
-  baseQuery: axiosBaseQuery({ baseURL: BASEURL, token: localStorage.getItem('token') || 'no_token' }),
+  baseQuery: axiosBaseQuery({ baseURL: BASE_URL, token: localStorage.getItem('token') || '' }),
   reducerPath: 'authUserApi',
   tagTypes: ['AuthUser'],
   endpoints: build => ({

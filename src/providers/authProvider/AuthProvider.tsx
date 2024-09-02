@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useAppDispatch } from '../../app/hooks'
-import { addAuthUser } from '../../app/slice/authUser.slice'
+import { addAuthUser } from '../../features/user/authUser.slice'
 import { useLazyGetUserQuery } from '../../features/user/userApiSlice'
 import { IAuthProviderProps } from './AuthProvider.types'
 

@@ -8,6 +8,7 @@ export const Input = ({ name, title, register, type, placeholder }: IInputProps)
       <InputContainer
         placeholder={placeholder}
         type={type}
+        //@ts-ignore
         {...register(`${name}`)}
       />
     </LabelContainer>

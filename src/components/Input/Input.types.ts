@@ -1,5 +1,5 @@
 import { UseFormRegister } from 'react-hook-form'
-import { FormValues } from '../../models.ts/models'
+import { FormValues } from '../../models'
 
 export interface IInputProps {
   name: string

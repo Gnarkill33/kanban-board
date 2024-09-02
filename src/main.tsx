@@ -5,8 +5,8 @@ import { Provider } from 'react-redux'
 import App from './App'
 import { store } from './app/store'
 import './index.css'
-import { User } from './features'
 import { AuthProvider } from './providers'
+import { LoginPage } from './pages'
 
 const container = document.getElementById('root')
 
@@ -18,7 +18,7 @@ const router = createBrowserRouter([
   },
   {
     path: '/login',
-    element: <User />,
+    element: <LoginPage />,
   },
 ])
 
