@@ -1,15 +1,15 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
-
 import { BoardsApiResponse } from './Boards.types'
 import { axiosBaseQuery } from '../../app/axiosBaseQuery'
+import { BASE_URL } from '../../constants'
 
 export const boardsApiSlice = createApi({
-  baseQuery: axiosBaseQuery({ baseURL: 'http://31.128.38.203/boards/' }),
+  baseQuery: axiosBaseQuery({ baseURL: BASE_URL }),
   reducerPath: 'boardsApi',
   tagTypes: ['Boards'],
   endpoints: build => ({
     getBoards: build.query<BoardsApiResponse, void>({
-      query: () => ({ url: '' }),
+      query: () => ({ url: 'boards' }),
     }),
   }),
 })
