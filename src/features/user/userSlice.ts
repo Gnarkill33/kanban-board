@@ -12,7 +12,7 @@ const initialState: AuthState = {
   },
 }
 
-const authUserSlice = createSlice({
+const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
@@ -22,5 +22,5 @@ const authUserSlice = createSlice({
   },
 })
 
-export const { addAuthUser } = authUserSlice.actions
-export default authUserSlice.reducer
+export const { addAuthUser } = userSlice.actions
+export default userSlice.reducer

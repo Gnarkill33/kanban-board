@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 export const axiosBaseQuery =
-  ({ baseURL, token } = { baseURL: '', token: '' }) =>
+  ({ baseURL } = { baseURL: '' }) =>
   async (args: any, api: any) => {
     // const { getState } = api;
     // const { token } = getState().authentication;
@@ -11,7 +11,7 @@ export const axiosBaseQuery =
         baseURL,
         headers: {
           ...args.headers,
-          authorization: `Bearer ${token}`,
+          authorization: `Bearer ${localStorage.getItem('token')}`,
         },
         ...args, // url, method, params, etc...
       })
