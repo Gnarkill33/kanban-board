@@ -1,26 +1,26 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Route,
-} from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import App from './App'
 import { store } from './app/store'
 import { GlobalStyle } from './Index.styles'
-import { Boards } from './features/boards/Boards';
+import { AuthProvider } from './providers'
+import { LoginPage } from './pages'
 
 const container = document.getElementById('root')
 
-
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Boards />,
-    children: []
+    path: '/',
+    element: <App />,
+    children: [],
   },
-]);
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+])
 
 if (container) {
   const root = createRoot(container)
@@ -28,9 +28,10 @@ if (container) {
   root.render(
     <React.StrictMode>
       <Provider store={store}>
-      <RouterProvider router={router} />
+        <AuthProvider>
+          <RouterProvider router={router} />
         <GlobalStyle />
-        <App />
+        </AuthProvider>
       </Provider>
     </React.StrictMode>
   )
