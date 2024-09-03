@@ -8,7 +8,7 @@ import {
 import { Provider } from 'react-redux'
 import App from './App'
 import { store } from './app/store'
-import './index.css'
+import { GlobalStyle } from './Index.styles'
 import { Boards } from './features/boards/Boards';
 
 const container = document.getElementById('root')
@@ -29,6 +29,7 @@ if (container) {
     <React.StrictMode>
       <Provider store={store}>
       <RouterProvider router={router} />
+        <GlobalStyle />
         <App />
       </Provider>
     </React.StrictMode>
