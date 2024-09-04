@@ -10,7 +10,7 @@ const Sidebar = ({ textForLinks }:{ textForLinks:string[] }) => {
         <Logo marginBottom={'55px'} />
       </LogoLink>
       <QuantityBoards>
-        ВСЕ ДОСКИ (<span>3</span>)
+        ВСЕ ДОСКИ (3)
       </QuantityBoards>
       <nav>
         <ul>
