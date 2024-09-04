@@ -14,7 +14,10 @@ export const authUserApiSlice = createApi({
     getUser: build.query<UserApiResponse, void>({
       query: () => ({ url: 'auth/profile', method: 'GET' }),
     }),
+    registerUser: build.mutation<UserApiResponse, ILoginRequest>({
+      query: authData => ({ url: 'auth/register', method: 'POST', data: authData }),
+    }),
   }),
 })
 
-export const { useLoginUserMutation, useLazyGetUserQuery } = authUserApiSlice
+export const { useLoginUserMutation, useLazyGetUserQuery, useRegisterUserMutation } = authUserApiSlice

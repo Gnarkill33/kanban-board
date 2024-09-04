@@ -6,7 +6,7 @@ import App from './App'
 import { store } from './app/store'
 import './index.css'
 import { AuthProvider } from './providers'
-import { LoginPage } from './pages'
+import { LoginPage, RegisterPage } from './pages'
 
 const container = document.getElementById('root')
 
@@ -19,6 +19,10 @@ const router = createBrowserRouter([
   {
     path: '/login',
     element: <LoginPage />,
+  },
+  {
+    path: '/register',
+    element: <RegisterPage />,
   },
 ])
 
