@@ -7,7 +7,7 @@ import { Boards } from './features'
 const App = () => {
   return (
     <>
-      <Sidebar textForLinks={mocksForSidebar} />
+      <Sidebar boardNames={mocksForSidebar} />
       <div className='main'>
         <Header />
         <Boards />

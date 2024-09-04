@@ -3,7 +3,7 @@ import { Logo } from '../Logo/Logo'
 import SidebarItem from '../SidebarItem/SidebarItem';
 import ThemeToggler from '../ThemeToggler/ThemeToggler';
 
-const Sidebar = ({ textForLinks }:{ textForLinks:string[] }) => {
+const Sidebar = ({ boardNames }:{ boardNames:string[] }) => {
   return (
     <SidebarContainer>
       <LogoLink href='/'>
@@ -14,7 +14,7 @@ const Sidebar = ({ textForLinks }:{ textForLinks:string[] }) => {
       </QuantityBoards>
       <nav>
         <ul>
-          {textForLinks.map((item, index) => <SidebarItem key={index} text={item} />)}
+          {boardNames.map((board, index) => <SidebarItem key={index} boardName={board} />)}
         </ul>
       </nav>
       <ThemeToggler />
