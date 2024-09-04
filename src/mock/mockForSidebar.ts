@@ -1,0 +1,1 @@
+export const mockForSidebar: string[] = ['Platform Launch', 'Marketing Plan', 'Roadmap', 'Создать новую доску'];

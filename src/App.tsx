@@ -1,13 +1,13 @@
 import './App.css'
 import Header from './components/Header/Header'
 import Sidebar from './components/Sidebar/Sidebar'
-import { mocksForSidebar } from './components/Sidebar/mocksForSidebar'
+import { mockForSidebar } from './mock/mockForSidebar'
 import { Boards } from './features'
 
 const App = () => {
   return (
     <>
-      <Sidebar boardNames={mocksForSidebar} />
+      <Sidebar boardNames={mockForSidebar} />
       <div className='main'>
         <Header />
         <Boards />
