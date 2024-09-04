@@ -1,5 +1,5 @@
-import styled from 'styled-components'
 import { colors } from '../../vars/colors'
+import styled from 'styled-components'
 
 export const Container = styled.div`
   height: 100vh;
@@ -14,10 +14,20 @@ export const Wrapper = styled.div`
   width: 416px;
   gap: 10px;
 `
-export const Form = styled.form`
+export const ContainerLinks = styled.div`
   display: flex;
-  flex-direction: column;
-  button {
-    margin-top: 26px;
+  gap: 12px;
+`
+
+export const Button = styled.button<{ isLogin: boolean }>`
+  font-size: 18px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: ${({ isLogin }) => (isLogin ? colors.mediumGrey : colors.black)};
+
+  &:hover {
+    opacity: 0.7;
   }
 `

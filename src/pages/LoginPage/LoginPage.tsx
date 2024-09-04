@@ -1,29 +1,31 @@
-import { useForm } from 'react-hook-form'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { Button, Input, Logo, NavLogin } from '../../components'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Logo } from '../../components'
 import { useAppDispatch } from '../../app/hooks'
-import { useLoginUserMutation } from '../../features/user/userApiSlice'
+import { useLoginUserMutation, useRegisterUserMutation } from '../../features/user/userApiSlice'
 import { addAuthUser } from '../../features/user/userSlice'
 import { FormValues } from '../../models'
-import { Container, Wrapper, Form } from './LoginPage.styles'
+import { Button, Container, ContainerLinks, Wrapper } from './LoginPage.styles'
+import { LoginForm, RegisterForm } from '../../components'
 
 export const LoginPage = () => {
-  const { register, handleSubmit, reset } = useForm<FormValues>({
-    defaultValues: {
-      email: '',
-      password: '',
-    },
-  })
   const dispatch = useAppDispatch()
+  const [isLogin, setIsLogin] = useState('login')
 
-  const [loginUser, { isLoading, isError, error }] = useLoginUserMutation()
+  const [loginUser, { isLoading: isLoadingLogin, isError: isErrorLogin, error: errorLogin }] = useLoginUserMutation()
+  const [registerUser, { isLoading: isLoadingRegister, isError: isErrorRegister, error: errorRegister }] =
+    useRegisterUserMutation()
 
   const navigate = useNavigate()
-  const location = useLocation().pathname.replace('/', '')
 
   const sendAuth = async (authData: FormValues) => {
+    let data
     try {
-      const { data } = await loginUser(authData)
+      if (isLogin) {
+        data = (await loginUser(authData)).data
+      } else {
+        data = (await registerUser(authData)).data
+      }
       if (data) {
         localStorage.setItem('token', data.access_token)
         dispatch(addAuthUser(data.user))
@@ -38,28 +40,31 @@ export const LoginPage = () => {
     <Container>
       <Wrapper>
         <Logo marginBottom='80px' />
-        <NavLogin location={location} />
-        <Form onSubmit={handleSubmit(authData => sendAuth(authData))}>
-          <Input
-            title='E-mail'
-            type='text'
-            name='email'
-            register={register}
-            placeholder='exampl@gmail.com'
-          />
-          <Input
-            title='Пароль'
-            type='password'
-            name='password'
-            register={register}
-            placeholder='******'
-          />
+        <ContainerLinks>
           <Button
-            title='Войти'
-            type='submit'
-            isDisabled={isLoading}
+            isLogin={isLogin === 'login'}
+            onClick={() => setIsLogin('register')}
+          >
+            Регистрация
+          </Button>
+          <Button
+            isLogin={isLogin === 'register'}
+            onClick={() => setIsLogin('login')}
+          >
+            Вход
+          </Button>
+        </ContainerLinks>
+        {isLogin === 'login' ? (
+          <LoginForm
+            isLoading={isLoadingLogin}
+            sendAuth={sendAuth}
           />
-        </Form>
+        ) : (
+          <RegisterForm
+            isLoading={isLoadingRegister}
+            sendAuth={sendAuth}
+          />
+        )}
       </Wrapper>
     </Container>
   )
