@@ -30,7 +30,7 @@ if (container) {
       <Provider store={store}>
         <AuthProvider>
           <RouterProvider router={router} />
-        <GlobalStyle />
+          <GlobalStyle />
         </AuthProvider>
       </Provider>
     </React.StrictMode>
