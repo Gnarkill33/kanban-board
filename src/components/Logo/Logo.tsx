@@ -2,7 +2,7 @@ import imgLogo from '../../assets/img/logo.svg'
 import { Image } from './Logo.styles'
 
 export interface ILogoProps {
-  marginBottom: string
+  marginBottom?: string
 }
 
 export const Logo = ({ marginBottom }: ILogoProps) => {
