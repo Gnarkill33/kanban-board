@@ -19,6 +19,7 @@ export const LogoLink = styled(Link)`
   display: block;
   margin-top: 32px;
   margin-left: 34px;
+  margin-bottom: 55px;
 
   &:hover {
     cursor: pointer;

@@ -7,7 +7,7 @@ const Sidebar = ({ boardNames }:{ boardNames:string[] }) => {
   return (
     <SidebarContainer>
       <LogoLink to='/'>
-        <Logo marginBottom={'55px'} />
+        <Logo />
       </LogoLink>
       <QuantityBoards>
         ВСЕ ДОСКИ (3)
