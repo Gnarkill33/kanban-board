@@ -40,7 +40,7 @@ export const TogglerContainer = styled.div<{ $marginTop: string, $marginRight: s
   }
 `;
 
-export const Toggler = styled.label`
+export const TogglerLabel = styled.label`
   display: inline-block;
   position: relative;
   width: 40px;
@@ -58,7 +58,7 @@ export const Input = styled.input.attrs(() => ({type: 'checkbox'}))`
   }
 `;
 
-export const SpanSlider = styled.span`
+export const Toggler = styled.span`
   position: absolute;
   cursor: pointer;
   top: 0;
