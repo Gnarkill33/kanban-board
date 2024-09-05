@@ -7,13 +7,13 @@ export interface ThemeTogglerProps {
   marginLeft?: string;
 }
 
-const ThemeToggler = ({ margins }: { margins: ThemeTogglerProps}) => {
+const ThemeToggler = ({ marginTop = '0px', marginRight = '0px', marginBottom = '0px', marginLeft = '0px' }: ThemeTogglerProps) => {
   return (
     <TogglerContainer
-      $marginTop={margins.marginTop || '0px'}
-      $marginRight={margins.marginRight || '0px'}
-      $marginBottom={margins.marginBottom || '0px'}
-      $marginLeft={margins.marginLeft || '0px'}
+      $marginTop={marginTop}
+      $marginRight={marginRight}
+      $marginBottom={marginBottom}
+      $marginLeft={marginLeft}
     >
       <TogglerLabel>
         <Input />
