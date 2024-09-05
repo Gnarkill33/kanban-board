@@ -40,7 +40,7 @@ export const TogglerContainer = styled.div<{ $marginTop: string, $marginRight: s
   }
 `;
 
-export const Toogler = styled.label`
+export const Toggler = styled.label`
   display: inline-block;
   position: relative;
   width: 40px;

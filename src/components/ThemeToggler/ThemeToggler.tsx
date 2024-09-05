@@ -1,4 +1,4 @@
-import { TogglerContainer, Toogler, Input, SpanSlider } from './ThemeToggler.styles';
+import { TogglerContainer, Toggler, Input, SpanSlider } from './ThemeToggler.styles';
 
 export interface ThemeTogglerProps {
   marginTop?: string;
@@ -15,10 +15,10 @@ const ThemeToggler = ({ margins }: { margins: ThemeTogglerProps}) => {
       $marginBottom={margins.marginBottom || '0px'}
       $marginLeft={margins.marginLeft || '0px'}
     >
-      <Toogler>
+      <Toggler>
         <Input />
         <SpanSlider />
-      </Toogler>
+      </Toggler>
     </TogglerContainer>
   )
 }
