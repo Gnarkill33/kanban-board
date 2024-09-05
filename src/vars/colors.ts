@@ -11,4 +11,5 @@ export const colors = {
   white: '#FFFFFF',
   red: '#EA5555',
   redHover: '#FF9898',
+  modalBackground: '#979797',
 }

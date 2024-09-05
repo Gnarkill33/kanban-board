@@ -1,14 +1,14 @@
 import { LabelContainer, InputContainer, DeleteButton, InputWrapper } from './Input.styles'
 import { IInputProps } from './Input.types'
 
-export const Input = ({ name, title, register, type, placeholder, withDeleteButton }: IInputProps) => {
+export const Input = ({ name, title, register, placeholder, withDeleteButton }: IInputProps) => {
   return (
     <LabelContainer id={`${name}`}>
       {title}
       <InputWrapper>
         <InputContainer
           placeholder={placeholder}
-          type={type}
+          type='text'
           //@ts-ignore
           // {...register(`${name}`)}
         />

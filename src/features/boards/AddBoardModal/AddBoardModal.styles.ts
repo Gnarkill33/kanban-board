@@ -1,14 +1,14 @@
 import styled from 'styled-components'
 import { colors } from '../../../vars/colors'
 
-export const Wrapper = styled.div`
+export const ColumnContainer = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  height: 100%;
+  margin: 24px 0 2px 0;
 `
 
 export const AddColumnButton = styled.button`
+  margin: 0 0 24px 0;
   padding: 14px;
   background-color: rgba(99, 95, 199, 0.1);
   color: ${colors.mainPurple};

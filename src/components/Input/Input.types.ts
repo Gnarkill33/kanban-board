@@ -5,7 +5,7 @@ export interface IInputProps {
   name: string
   title: string
   register: UseFormRegister<FormValues>
-  type: string
+  type?: string
   placeholder: string
   withDeleteButton?: boolean
 }
