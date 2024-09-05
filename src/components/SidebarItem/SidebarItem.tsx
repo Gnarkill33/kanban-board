@@ -1,4 +1,4 @@
-import { SidebarItemContainer, SidebarLink } from './SidebarItem.styled'
+import { SidebarItemContainer, SidebarLink } from './SidebarItem.styles'
 import IconSidebar from './IconSidebar'
 
 const SidebarItem = ({ boardName }:{ boardName: string }) => {
