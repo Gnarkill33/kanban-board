@@ -4,7 +4,7 @@ import IconSidebar from './IconSidebar'
 const SidebarItem = ({ boardName }:{ boardName: string }) => {
   return (
     <SidebarItemContainer>
-      <SidebarLink>
+      <SidebarLink to='boards/:id'>
         <IconSidebar />
         { boardName }
       </SidebarLink>

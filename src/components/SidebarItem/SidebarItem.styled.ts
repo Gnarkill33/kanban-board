@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { colors } from '../../vars/colors';
+import { Link } from 'react-router-dom';
 
 export const SidebarItemContainer = styled.li`
   color: ${colors.mediumGrey};
@@ -13,7 +14,7 @@ export const SidebarItemContainer = styled.li`
   }
 `;
 
-export const SidebarLink = styled.a`
+export const SidebarLink = styled(Link)`
   display: flex;
   align-items: center;
   gap: 16px;
@@ -21,6 +22,7 @@ export const SidebarLink = styled.a`
   padding-left: 32px;
   padding-top: 14px;
   padding-bottom: 14px;
+  color: inherit;
 
     &:hover {
       color: ${colors.white};

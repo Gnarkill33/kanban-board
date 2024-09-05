@@ -6,7 +6,7 @@ import ThemeToggler from '../ThemeToggler/ThemeToggler';
 const Sidebar = ({ boardNames }:{ boardNames:string[] }) => {
   return (
     <SidebarContainer>
-      <LogoLink href='/'>
+      <LogoLink to='/'>
         <Logo marginBottom={'55px'} />
       </LogoLink>
       <QuantityBoards>

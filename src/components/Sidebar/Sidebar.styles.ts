@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { Link } from 'react-router-dom';
 import { colors } from '../../vars/colors';
 import eyeHideIcon from '../../assets/img/eye-hide-icon.svg';
 
@@ -14,7 +15,7 @@ export const SidebarContainer = styled.div`
   border-right: 1px solid ${colors.light};
 `;
 
-export const LogoLink = styled.a`
+export const LogoLink = styled(Link)`
   display: block;
   margin-top: 32px;
   margin-left: 34px;
