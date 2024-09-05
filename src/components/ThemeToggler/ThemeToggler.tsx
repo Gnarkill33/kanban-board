@@ -7,9 +7,14 @@ export interface ThemeTogglerProps {
   marginLeft?: string;
 }
 
-const ThemeToggler = () => {
+const ThemeToggler = ({ margins }: { margins: ThemeTogglerProps}) => {
   return (
-    <TogglerContainer>
+    <TogglerContainer
+      $marginTop={margins.marginTop || '0px'}
+      $marginRight={margins.marginRight || '0px'}
+      $marginBottom={margins.marginBottom || '0px'}
+      $marginLeft={margins.marginLeft || '0px'}
+    >
       <Toogler>
         <Input />
         <SpanSlider />

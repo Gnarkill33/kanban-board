@@ -17,7 +17,7 @@ const Sidebar = ({ boardNames }:{ boardNames:string[] }) => {
           {boardNames.map((board, index) => <SidebarItem key={index} boardName={board} />)}
         </ul>
       </nav>
-      <ThemeToggler />
+      <ThemeToggler margins={{ marginTop: 'auto', marginRight: 'auto', marginBottom: '22px', marginLeft: 'auto'}} />
       <HideSidebarButton />
     </SidebarContainer>
   )

@@ -3,17 +3,17 @@ import { colors } from '../../vars/colors';
 import sunIcon from '../../assets/img/sun-icon.svg';
 import moonIcon from '../../assets/img/moon-icon.svg';
 
-export const TogglerContainer = styled.div`
+export const TogglerContainer = styled.div<{ $marginTop: string, $marginRight: string, $marginBottom: string, $marginLeft: string }>`
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 24px;
   width: 251px;
   height: 48px;
-  margin-top: auto;
-  margin-right: auto;
-  margin-bottom: 22px;
-  margin-left: auto;
+  margin-top: ${(prop) => `${prop.$marginTop}`};
+  margin-right: ${(prop) => `${prop.$marginRight}`};
+  margin-bottom: ${(prop) => `${prop.$marginBottom}`};
+  margin-left: ${(prop) => `${prop.$marginLeft}`};
   background-color: ${colors.lightGrey};
   border-radius: 6px;
 
