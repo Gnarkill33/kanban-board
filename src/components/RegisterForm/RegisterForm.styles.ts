@@ -1,8 +1,0 @@
-import styled from 'styled-components'
-export const Form = styled.form`
-  display: flex;
-  flex-direction: column;
-  button {
-    margin-top: 26px;
-  }
-`

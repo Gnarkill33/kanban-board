@@ -5,12 +5,12 @@ import { useAppDispatch } from '../../app/hooks'
 import { useLoginUserMutation, useRegisterUserMutation } from '../../features/user/userApiSlice'
 import { addAuthUser } from '../../features/user/userSlice'
 import { FormValues } from '../../models'
-import { Button, Container, ContainerLinks, Wrapper } from './LoginPage.styles'
-import { LoginForm, RegisterForm } from '../../components'
+import { ToggleButton, Container, ContainerLinks, Wrapper } from './LoginPage.styles'
+import { LoginForm, RegisterForm } from '../../features/user/components'
 
 export const LoginPage = () => {
   const dispatch = useAppDispatch()
-  const [isLogin, setIsLogin] = useState('login')
+  const [isLogin, setIsLogin] = useState(true)
 
   const [loginUser, { isLoading: isLoadingLogin, isError: isErrorLogin, error: errorLogin }] = useLoginUserMutation()
   const [registerUser, { isLoading: isLoadingRegister, isError: isErrorRegister, error: errorRegister }] =
@@ -41,20 +41,20 @@ export const LoginPage = () => {
       <Wrapper>
         <Logo marginBottom='80px' />
         <ContainerLinks>
-          <Button
-            isLogin={isLogin === 'login'}
-            onClick={() => setIsLogin('register')}
+          <ToggleButton
+            $isActive={isLogin}
+            onClick={() => setIsLogin(false)}
           >
             Регистрация
-          </Button>
-          <Button
-            isLogin={isLogin === 'register'}
-            onClick={() => setIsLogin('login')}
+          </ToggleButton>
+          <ToggleButton
+            $isActive={!isLogin}
+            onClick={() => setIsLogin(true)}
           >
             Вход
-          </Button>
+          </ToggleButton>
         </ContainerLinks>
-        {isLogin === 'login' ? (
+        {isLogin ? (
           <LoginForm
             isLoading={isLoadingLogin}
             sendAuth={sendAuth}

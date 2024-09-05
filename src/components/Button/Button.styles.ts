@@ -5,7 +5,6 @@ export const ButtonContainer = styled.button<{ disabled?: boolean }>`
   padding: 14px;
   background-color: ${colors.mainPurple};
   color: ${colors.white};
-  border: none;
   border-radius: 16px;
   cursor: pointer;
   opacity: ${props => (props.disabled ? 0.3 : 1)};
