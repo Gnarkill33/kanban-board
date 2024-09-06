@@ -1,4 +1,4 @@
-import { colors } from '../../vars/colors'
+import { colors } from '@vars/colors'
 import styled from 'styled-components'
 
 export const Container = styled.div`

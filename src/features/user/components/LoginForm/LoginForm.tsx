@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form'
-import { Input, Button } from '../../../../components'
-import { FormValues } from '../../../../models'
-import { Wrapper } from '../../components'
+import { Input, Button } from '@components'
+import { FormValues } from '@/models'
+import { Wrapper } from '@features/user/components/'
 
 export const LoginForm = ({ isLoading, sendAuth }) => {
   const { register, handleSubmit, reset } = useForm<FormValues>({

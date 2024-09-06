@@ -1,9 +1,9 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit'
 import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
-import { boardsApiSlice } from '../features/boards/boardsApiSlice'
-import { authUserApiSlice } from '../features/user/userApiSlice'
-import userReducer from '../features/user/userSlice'
+import { boardsApiSlice } from '@features/boards/boardsApiSlice'
+import { authUserApiSlice } from '@features/user/userApiSlice'
+import userReducer from '@features/user/userSlice'
 
 const rootReducer = combineSlices(boardsApiSlice, authUserApiSlice, { user: userReducer })
 
