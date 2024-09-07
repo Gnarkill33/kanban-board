@@ -1,9 +1,10 @@
+import { Board } from '../../models'
 import { SidebarContainer, LogoLink, QuantityBoards, HideSidebarButton } from './Sidebar.styles'
 import { Logo } from '../Logo/Logo'
 import SidebarItem from '../SidebarItem/SidebarItem'
 import ThemeToggler from '../ThemeToggler/ThemeToggler'
 
-const Sidebar = ({ boardNames }: { boardNames: string[] }) => {
+const Sidebar = ({ boards }: { boards: Board[] }) => {
   return (
     <SidebarContainer>
       <LogoLink to='/'>
@@ -12,10 +13,10 @@ const Sidebar = ({ boardNames }: { boardNames: string[] }) => {
       <QuantityBoards>ВСЕ ДОСКИ (3)</QuantityBoards>
       <nav>
         <ul>
-          {boardNames.map((board, index) => (
+          {boards.map(board => (
             <SidebarItem
-              key={index}
-              boardName={board}
+              key={board.id}
+              boardName={board.nameBoard}
             />
           ))}
         </ul>
