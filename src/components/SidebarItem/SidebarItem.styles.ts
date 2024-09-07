@@ -15,13 +15,14 @@ export const SidebarItemContainer = styled.li`
 `;
 
 export const SidebarLink = styled(Link)`
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  display: block;
   width: 276px;
-  padding-left: 32px;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding: 14px 15px 14px 32px;
+  white-space: nowrap;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  vertical-align: baseline;
+  line-height: 200%;
   color: inherit;
 
     &:hover {
@@ -33,5 +34,12 @@ export const SidebarLink = styled(Link)`
 
     &:hover path {
     fill: ${colors.white};
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      margin-right: 16px;
+      vertical-align: baseline;
     }
 `;
