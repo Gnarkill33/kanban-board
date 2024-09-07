@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { colors } from '../../vars/colors';
 import { Link } from 'react-router-dom';
+import Icon from '../../assets/img/board-icon.svg?react'
 
 export const SidebarItemContainer = styled.li`
   color: ${colors.mediumGrey};
@@ -9,7 +10,7 @@ export const SidebarItemContainer = styled.li`
     color: ${colors.mainPurple};
   }
 
-  &:last-child path {
+  &:last-child svg {
     fill: ${colors.mainPurple};
   }
 `;
@@ -32,14 +33,14 @@ export const SidebarLink = styled(Link)`
       cursor: pointer;
     }
 
-    &:hover path {
-    fill: ${colors.white};
-    }
-
-    svg {
-      width: 16px;
-      height: 16px;
-      margin-right: 16px;
-      vertical-align: baseline;
+    &:hover svg {
+      fill: ${colors.white};
     }
 `;
+
+export const IconBoard = styled(Icon)`
+  width: 16px;
+  height: 16px;
+  margin-right: 16px;
+  vertical-align: baseline;
+`
