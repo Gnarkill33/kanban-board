@@ -12,9 +12,12 @@ export const AuthProvider = (props: IAuthProviderProps) => {
   useEffect(() => {
     if (token) {
       getUser()
-      dispatch(addAuthUser(data))
     }
   }, [])
+
+  useEffect(() => {
+    data && dispatch(addAuthUser(data))
+  }, [data])
 
   return <>{props.children}</>
 }

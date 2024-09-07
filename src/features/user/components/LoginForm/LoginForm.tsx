@@ -19,7 +19,7 @@ export const LoginForm = ({ isLoading, sendAuth }) => {
           type='text'
           name='email'
           register={register}
-          placeholder='exampl@gmail.com'
+          placeholder='example@gmail.com'
         />
         <Input
           title='Пароль'
