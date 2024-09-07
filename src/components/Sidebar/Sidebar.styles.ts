@@ -1,7 +1,7 @@
-import styled from 'styled-components';
-import { Link } from 'react-router-dom';
-import { colors } from '../../vars/colors';
-import eyeHideIcon from '../../assets/img/eye-hide-icon.svg';
+import styled from 'styled-components'
+import { Link } from 'react-router-dom'
+import { colors } from '../../vars/colors'
+import eyeHideIcon from '../../assets/img/eye-hide-icon.svg'
 
 export const SidebarContainer = styled.div`
   display: flex;
@@ -13,7 +13,7 @@ export const SidebarContainer = styled.div`
   width: 300px;
   background-color: ${colors.white};
   border-right: 1px solid ${colors.light};
-`;
+`
 
 export const LogoLink = styled(Link)`
   display: block;
@@ -24,16 +24,16 @@ export const LogoLink = styled(Link)`
   &:hover {
     cursor: pointer;
   }
-`;
+`
 
 export const QuantityBoards = styled.p`
   margin-left: 32px;
   margin-bottom: 19px;
   text-transform: uppercase;
   color: ${colors.mediumGrey};
-`;
+`
 
-export const HideSidebarButton = styled.button.attrs(() => ({type: 'button'}))`
+export const HideSidebarButton = styled.button.attrs(() => ({ type: 'button' }))`
   width: 138px;
   height: 36px;
   padding: 8px;
@@ -44,4 +44,4 @@ export const HideSidebarButton = styled.button.attrs(() => ({type: 'button'}))`
   background-repeat: no-repeat;
   border: none;
   cursor: pointer;
-`;
+`

@@ -1,19 +1,24 @@
-import styled from 'styled-components';
-import { colors } from '../../vars/colors';
-import sunIcon from '../../assets/img/sun-icon.svg';
-import moonIcon from '../../assets/img/moon-icon.svg';
+import styled from 'styled-components'
+import { colors } from '../../vars/colors'
+import sunIcon from '../../assets/img/sun-icon.svg'
+import moonIcon from '../../assets/img/moon-icon.svg'
 
-export const TogglerContainer = styled.div<{ $marginTop: string, $marginRight: string, $marginBottom: string, $marginLeft: string }>`
+export const TogglerContainer = styled.div<{
+  $marginTop: string
+  $marginRight: string
+  $marginBottom: string
+  $marginLeft: string
+}>`
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 24px;
   width: 251px;
   height: 48px;
-  margin-top: ${(prop) => `${prop.$marginTop}`};
-  margin-right: ${(prop) => `${prop.$marginRight}`};
-  margin-bottom: ${(prop) => `${prop.$marginBottom}`};
-  margin-left: ${(prop) => `${prop.$marginLeft}`};
+  margin-top: ${prop => `${prop.$marginTop}`};
+  margin-right: ${prop => `${prop.$marginRight}`};
+  margin-bottom: ${prop => `${prop.$marginBottom}`};
+  margin-left: ${prop => `${prop.$marginLeft}`};
   background-color: ${colors.lightGrey};
   border-radius: 6px;
 
@@ -38,25 +43,25 @@ export const TogglerContainer = styled.div<{ $marginTop: string, $marginRight: s
     background-image: url('${moonIcon}');
     background-repeat: no-repeat;
   }
-`;
+`
 
 export const TogglerLabel = styled.label`
   display: inline-block;
   position: relative;
   width: 40px;
   height: 20px;
-`;
+`
 
-export const Input = styled.input.attrs(() => ({type: 'checkbox'}))`
+export const Input = styled.input.attrs(() => ({ type: 'checkbox' }))`
   height: 0;
   width: 0;
   opacity: 0;
 
   &:checked + span::before {
     left: auto;
-    right: 3px
+    right: 3px;
   }
-`;
+`
 
 export const Toggler = styled.span`
   position: absolute;
@@ -79,4 +84,4 @@ export const Toggler = styled.span`
     border-radius: 50%;
     background-color: ${colors.white};
   }
-`;
+`

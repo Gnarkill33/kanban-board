@@ -1,13 +1,18 @@
-import { TogglerContainer, TogglerLabel, Input, Toggler } from './ThemeToggler.styles';
+import { TogglerContainer, TogglerLabel, Input, Toggler } from './ThemeToggler.styles'
 
 export interface ThemeTogglerProps {
-  marginTop?: string;
-  marginRight?: string;
-  marginBottom?: string;
-  marginLeft?: string;
+  marginTop?: string
+  marginRight?: string
+  marginBottom?: string
+  marginLeft?: string
 }
 
-const ThemeToggler = ({ marginTop = '0px', marginRight = '0px', marginBottom = '0px', marginLeft = '0px' }: ThemeTogglerProps) => {
+const ThemeToggler = ({
+  marginTop = '0px',
+  marginRight = '0px',
+  marginBottom = '0px',
+  marginLeft = '0px',
+}: ThemeTogglerProps) => {
   return (
     <TogglerContainer
       $marginTop={marginTop}
@@ -23,4 +28,4 @@ const ThemeToggler = ({ marginTop = '0px', marginRight = '0px', marginBottom = '
   )
 }
 
-export default ThemeToggler;
+export default ThemeToggler
