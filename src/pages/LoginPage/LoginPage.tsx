@@ -1,11 +1,11 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-import { Button, Input, Logo } from '../../components'
+import { Button, Input } from '../../components'
 import { useAppDispatch } from '../../app/hooks'
 import { useLoginUserMutation } from '../../features/user/userApiSlice'
 import { addAuthUser } from '../../features/user/userSlice'
 import { FormValues } from '../../models'
-import { Container, Wrapper, Form } from './LoginPage.styles'
+import { Container, Wrapper, Form, LogoForLoginPage } from './LoginPage.styles'
 
 export const LoginPage = () => {
   const { register, handleSubmit, reset } = useForm<FormValues>({
@@ -37,7 +37,7 @@ export const LoginPage = () => {
   return (
     <Container>
       <Wrapper>
-        <Logo marginBottom='80px' />
+        <LogoForLoginPage />
         <Form onSubmit={handleSubmit(authData => sendAuth(authData))}>
           <Input
             title='E-mail'

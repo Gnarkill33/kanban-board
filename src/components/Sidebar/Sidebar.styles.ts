@@ -2,6 +2,7 @@ import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 import { colors } from '../../vars/colors'
 import eyeHideIcon from '../../assets/img/eye-hide-icon.svg'
+import Icon from '../../assets/img/board-icon.svg?react'
 
 export const SidebarContainer = styled.div`
   display: flex;
@@ -29,6 +30,8 @@ export const LogoLink = styled(Link)`
 export const QuantityBoards = styled.p`
   margin-left: 32px;
   margin-bottom: 19px;
+  font-size: 12px;
+  line-height: 15px;
   text-transform: uppercase;
   color: ${colors.mediumGrey};
 `
@@ -44,4 +47,33 @@ export const HideSidebarButton = styled.button.attrs(() => ({ type: 'button' }))
   background-repeat: no-repeat;
   border: none;
   cursor: pointer;
+`
+
+export const NewBoardButton = styled.button`
+  padding: 14px 15px 14px 32px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  line-height: 19px;
+  text-align: start;
+  color: ${colors.mainPurple};
+  background-color: transparent;
+
+  &:hover {
+    color: ${colors.white};
+    border-radius: 0px 100px 100px 0px;
+    background-color: ${colors.mainPurple};
+    cursor: pointer;
+    fill: ${colors.white};
+  }
+
+  &:hover svg {
+    fill: ${colors.white};
+  }
+`
+export const IconBoard = styled(Icon)`
+  width: 16px;
+  height: 16px;
+  margin-right: 16px;
+  vertical-align: baseline;
+  fill: ${colors.mainPurple};
 `

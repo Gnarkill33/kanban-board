@@ -1,5 +1,12 @@
-import { Board } from '../../models'
-import { SidebarContainer, LogoLink, QuantityBoards, HideSidebarButton } from './Sidebar.styles'
+import { Board } from '../../mock/mockForSidebar'
+import {
+  SidebarContainer,
+  LogoLink,
+  QuantityBoards,
+  HideSidebarButton,
+  NewBoardButton,
+  IconBoard,
+} from './Sidebar.styles'
 import { Logo } from '../Logo/Logo'
 import SidebarItem from '../SidebarItem/SidebarItem'
 import ThemeToggler from '../ThemeToggler/ThemeToggler'
@@ -10,7 +17,7 @@ const Sidebar = ({ boards }: { boards: Board[] }) => {
       <LogoLink to='/'>
         <Logo />
       </LogoLink>
-      <QuantityBoards>ВСЕ ДОСКИ (3)</QuantityBoards>
+      <QuantityBoards>ВСЕ ДОСКИ ({boards.length})</QuantityBoards>
       <nav>
         <ul>
           {boards.map(board => (
@@ -21,6 +28,10 @@ const Sidebar = ({ boards }: { boards: Board[] }) => {
           ))}
         </ul>
       </nav>
+      <NewBoardButton>
+        <IconBoard />
+        Создать новую доску
+      </NewBoardButton>
       <ThemeToggler
         marginTop='auto'
         marginRight='auto'

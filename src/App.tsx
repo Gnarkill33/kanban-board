@@ -6,13 +6,11 @@ import { Boards } from './features'
 
 const App = () => {
   return (
-    <>
+    <div className='main'>
       <Sidebar boards={mockForSidebar} />
-      <div className='main'>
-        <Header />
-        <Boards />
-      </div>
-    </>
+      <Header />
+      <Boards />
+    </div>
   )
 }
 

@@ -1,4 +1,7 @@
-import { Board } from '../models'
+export interface Board {
+  id: number
+  nameBoard: string
+}
 
 export const mockForSidebar: Board[] = [
   {
@@ -12,9 +15,5 @@ export const mockForSidebar: Board[] = [
   {
     id: 12435,
     nameBoard: 'Roadmap',
-  },
-  {
-    id: 123456,
-    nameBoard: 'Создать новую доску',
   },
 ]

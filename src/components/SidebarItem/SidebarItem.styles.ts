@@ -5,14 +5,6 @@ import Icon from '../../assets/img/board-icon.svg?react'
 
 export const SidebarItemContainer = styled.li`
   color: ${colors.mediumGrey};
-
-  &:last-child {
-    color: ${colors.mainPurple};
-  }
-
-  &:last-child svg {
-    fill: ${colors.mainPurple};
-  }
 `
 
 export const SidebarLink = styled(Link)`
@@ -23,7 +15,8 @@ export const SidebarLink = styled(Link)`
   overflow-x: hidden;
   text-overflow: ellipsis;
   vertical-align: baseline;
-  line-height: 200%;
+  font-size: 15px;
+  line-height: 19px;
   color: inherit;
 
   &:hover {
