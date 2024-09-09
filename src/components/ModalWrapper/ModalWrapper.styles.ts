@@ -10,7 +10,7 @@ export const Overlay = styled.div`
   right: 0;
   width: 100%;
   height: 100%;
-  background-color: ${colors.modalBackground};
+  background-color: rgba(0, 0, 0, 0.5);
   z-index: 100;
 `
 export const Container = styled.div`

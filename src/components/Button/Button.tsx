@@ -1,16 +1,15 @@
 import { ButtonContainer } from './Button.styles'
-
 export interface IButtonProps {
   title: string
-  type?: string
+  type?: 'button' | 'submit' | 'reset'
   isDisabled: boolean
 }
 
-export const Button = ({ title, isDisabled, type }: IButtonProps) => {
+export const Button = ({ title, isDisabled, type = 'submit' }: IButtonProps) => {
   return (
     <ButtonContainer
       disabled={isDisabled}
-      type='submit'
+      type={type}
     >
       {title}
     </ButtonContainer>
