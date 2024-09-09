@@ -1,4 +1,4 @@
-import imgLogo from '../../assets/img/logo.svg'
+import imgLogo from '@assets/img/logo.svg'
 import { Image } from './Logo.styles'
 
 export interface ILogoProps {

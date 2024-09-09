@@ -1,14 +1,15 @@
 import axios from 'axios'
+import { BASE_URL } from '@constants'
 
 export const axiosBaseQuery =
-  ({ baseURL } = { baseURL: '' }) =>
+  ({ endPointSuffix } = { endPointSuffix: '' }) =>
   async (args: any, api: any) => {
     // const { getState } = api;
     // const { token } = getState().authentication;
 
     try {
       const result = await axios({
-        baseURL,
+        baseURL: BASE_URL + endPointSuffix,
         headers: {
           ...args.headers,
           authorization: `Bearer ${localStorage.getItem('token') || ''}`,
