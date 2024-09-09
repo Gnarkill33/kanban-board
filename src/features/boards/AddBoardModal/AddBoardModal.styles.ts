@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { colors } from '../../../vars/colors'
+import { colors } from '@vars/colors'
 
 export const ColumnContainer = styled.div`
   display: flex;

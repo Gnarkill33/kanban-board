@@ -1,6 +1,6 @@
-import { ModalWrapper } from '../../../components/ModalWrapper/ModalWrapper'
-import { Input } from '../../../components/Input/Input'
-import { Button } from '../../../components/Button/Button'
+import { ModalWrapper } from '@/components/ModalWrapper/ModalWrapper'
+import { Input } from '@/components/Input/Input'
+import { Button } from '@/components/Button/Button'
 import { ColumnContainer, AddColumnButton } from './AddBoardModal.styles'
 
 export const AddBoardModal = () => {
