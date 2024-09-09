@@ -1,29 +1,31 @@
-import { SubmitHandler, useForm } from 'react-hook-form'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Button, Input, Logo } from '../../components'
-import { useAppDispatch } from '../../app/hooks'
-import { useLoginUserMutation } from '../../features/user/userApiSlice'
-import { addAuthUser } from '../../features/user/userSlice'
-import { FormValues } from '../../models'
-import { Container, Wrapper, Form } from './LoginPage.styles'
+import { Logo } from '@components'
+import { useAppDispatch } from '@/app/hooks'
+import { useLoginUserMutation, useRegisterUserMutation } from '@features/user/userApiSlice'
+import { addAuthUser } from '@features/user/userSlice'
+import { FormValues } from '@models'
+import { ToggleButton, Container, ContainerLinks, Wrapper } from './LoginPage.styles'
+import { LoginForm, RegisterForm } from '@features/user/components'
 
 export const LoginPage = () => {
-  const { register, handleSubmit, reset } = useForm<FormValues>({
-    defaultValues: {
-      username: '',
-      password: '',
-    },
-  })
-
   const dispatch = useAppDispatch()
+  const [isLogin, setIsLogin] = useState(true)
 
-  const [loginUser, { isLoading, isError, error }] = useLoginUserMutation()
+  const [loginUser, { isLoading: isLoadingLogin, isError: isErrorLogin, error: errorLogin }] = useLoginUserMutation()
+  const [registerUser, { isLoading: isLoadingRegister, isError: isErrorRegister, error: errorRegister }] =
+    useRegisterUserMutation()
 
   const navigate = useNavigate()
 
-  const sendAuth: SubmitHandler<FormValues> = async (authData: any) => {
+  const sendAuth = async (authData: FormValues) => {
+    let data
     try {
-      const { data } = await loginUser(authData)
+      if (isLogin) {
+        data = (await loginUser(authData)).data
+      } else {
+        data = (await registerUser(authData)).data
+      }
       if (data) {
         localStorage.setItem('token', data.access_token)
         dispatch(addAuthUser(data.user))
@@ -38,27 +40,31 @@ export const LoginPage = () => {
     <Container>
       <Wrapper>
         <Logo marginBottom='80px' />
-        <Form onSubmit={handleSubmit(authData => sendAuth(authData))}>
-          <Input
-            title='E-mail'
-            type='text'
-            name='username'
-            register={register}
-            placeholder='exampl@gmail.com'
+        <ContainerLinks>
+          <ToggleButton
+            $isActive={isLogin}
+            onClick={() => setIsLogin(false)}
+          >
+            Регистрация
+          </ToggleButton>
+          <ToggleButton
+            $isActive={!isLogin}
+            onClick={() => setIsLogin(true)}
+          >
+            Вход
+          </ToggleButton>
+        </ContainerLinks>
+        {isLogin ? (
+          <LoginForm
+            isLoading={isLoadingLogin}
+            sendAuth={sendAuth}
           />
-          <Input
-            title='Пароль'
-            type='password'
-            name='password'
-            register={register}
-            placeholder='******'
+        ) : (
+          <RegisterForm
+            isLoading={isLoadingRegister}
+            sendAuth={sendAuth}
           />
-          <Button
-            title='Войти'
-            type='submit'
-            isDisabled={isLoading}
-          />
-        </Form>
+        )}
       </Wrapper>
     </Container>
   )
