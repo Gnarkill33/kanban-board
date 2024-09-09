@@ -1,21 +1,23 @@
-import { EmptyBoardButton, EmptyBoardContainer } from "./EmptyBoard.styles";
+import { EmptyBoardContainer } from "./EmptyBoard.styles";
 import { Title } from "./EmptyBoard.styles";
-import { ButtonWrapper } from "./EmptyBoard.styles";
+import { ContentWrapper } from "./EmptyBoard.styles";
+import { Button } from '@components';
 
 const EmptyBoard = () => {
     return (
         <EmptyBoardContainer>
-            <ButtonWrapper>
+            <ContentWrapper>
                 <Title>
                     Доска пуста. Чтобы начать, создайте новую колонку
                 </Title>
-                <EmptyBoardButton>
-                    Добавить новую колонку
-                </EmptyBoardButton>
-            </ButtonWrapper>
+                <Button
+                    title='Добавить новую колонку'
+                    type='submit'
+                    isDisabled={false}
+                />
+            </ContentWrapper>
         </EmptyBoardContainer>
     )
 }
 
 export default EmptyBoard
-
