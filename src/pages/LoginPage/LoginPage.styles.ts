@@ -31,3 +31,7 @@ export const ToggleButton = styled.button<{ $isActive: boolean }>`
     opacity: 0.7;
   }
 `
+export const AppLogo = styled.div`
+  margin-bottom: 70px;
+  align-self: center;
+`
