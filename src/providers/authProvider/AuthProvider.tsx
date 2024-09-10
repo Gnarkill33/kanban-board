@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { useAppDispatch } from '../../app/hooks'
-import { addAuthUser } from '../../features/user/userSlice'
-import { useLazyGetUserQuery } from '../../features/user/userApiSlice'
+import { useAppDispatch } from '@app/hooks'
+import { addAuthUser } from '@features/user/userSlice'
+import { useLazyGetUserQuery } from '@/features/user/userApiSlice'
 import { IAuthProviderProps } from './AuthProvider.types'
 
 export const AuthProvider = (props: IAuthProviderProps) => {
@@ -12,9 +12,12 @@ export const AuthProvider = (props: IAuthProviderProps) => {
   useEffect(() => {
     if (token) {
       getUser()
-      dispatch(addAuthUser(data))
     }
   }, [])
+
+  useEffect(() => {
+    data && dispatch(addAuthUser(data))
+  }, [data])
 
   return <>{props.children}</>
 }
