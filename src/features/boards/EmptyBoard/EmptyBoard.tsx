@@ -1,6 +1,4 @@
-import { EmptyBoardContainer } from "./EmptyBoard.styles";
-import { Title } from "./EmptyBoard.styles";
-import { ContentWrapper } from "./EmptyBoard.styles";
+import { ContentWrapper, Title, EmptyBoardContainer } from "./EmptyBoard.styles";
 import { Button } from '@components';
 
 const EmptyBoard = () => {

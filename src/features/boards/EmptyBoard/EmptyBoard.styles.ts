@@ -16,10 +16,7 @@ export const ContentWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   button {
-    max-width: 245px;
-    max-height: 47px;
-    padding-left: 30.5px;
-    padding-right: 30.5px;
+    width: 245px;
   }
 `
 export const Title = styled.h1`
