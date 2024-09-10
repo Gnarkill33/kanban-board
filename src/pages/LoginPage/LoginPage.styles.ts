@@ -1,6 +1,5 @@
 import styled from 'styled-components'
 import { colors } from '../../vars/colors'
-import { Logo } from '../../components'
 
 export const Container = styled.div`
   height: 100vh;
@@ -22,7 +21,7 @@ export const Form = styled.form`
     margin-top: 26px;
   }
 `
-export const LogoForLoginPage = styled(Logo)`
-  margin-bottom: 80px;
+export const AppLogo = styled.div`
+  margin-bottom: 70px;
   align-self: center;
 `
