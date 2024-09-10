@@ -1,7 +1,7 @@
 import styled from 'styled-components'
-import { colors } from '../../vars/colors'
-import sunIcon from '../../assets/img/sun-icon.svg'
-import moonIcon from '../../assets/img/moon-icon.svg'
+import { colors } from '@vars/colors'
+import sunIcon from '@assets/img/sun-icon.svg'
+import moonIcon from '@assets/img/moon-icon.svg'
 
 export const TogglerContainer = styled.div<{
   $marginTop: string

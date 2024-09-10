@@ -1,4 +1,4 @@
-import { Board } from '../../mock/mockForSidebar'
+import { Board } from '@/mock/mockForSidebar'
 import {
   SidebarContainer,
   LogoLink,
@@ -7,9 +7,9 @@ import {
   NewBoardButton,
   IconBoard,
 } from './Sidebar.styles'
-import { Logo } from '../Logo/Logo'
-import SidebarItem from '../SidebarItem/SidebarItem'
-import ThemeToggler from '../ThemeToggler/ThemeToggler'
+import { Logo } from '@components'
+import SidebarItem from '@/components/SidebarItem/SidebarItem'
+import ThemeToggler from '@/components/ThemeToggler/ThemeToggler'
 
 const Sidebar = ({ boards }: { boards: Board[] }) => {
   return (
