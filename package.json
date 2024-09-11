@@ -39,7 +39,7 @@
     "styled-components": "^6.1.12"
   },
   "devDependencies": {
-    "eslint-plugin-custom-rules": "file:src/eslint-custom-rules",
+    "eslint-plugin-custom-rules": "file:eslint-custom-rules",
     "@testing-library/dom": "^9.3.4",
     "@testing-library/jest-dom": "^6.2.0",
     "@testing-library/react": "^14.1.2",

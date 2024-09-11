@@ -1,3 +1,5 @@
+const path = require('path')
+
 module.exports = {
   meta: {
     type: 'problem',
@@ -10,12 +12,10 @@ module.exports = {
   },
   create: function (context) {
     return {
-      JSXOpeningElement(node) {
-        const name = node.name.name
-      },
-
       TSInterfaceDeclaration(node) {
-        if (!node.id.name.endsWith('Props')) {
+        const filename = context.getFilename()
+        const fileExtension = path.extname(filename)
+        if (!node.id.name.endsWith('Props') && fileExtension === '.tsx') {
           context.report({
             node,
             message: '"Props" suffix for interface names related to component props',
