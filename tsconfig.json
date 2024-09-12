@@ -32,5 +32,5 @@
       "@models": ["models/index.ts"]
     }
   },
-  "include": ["src/**/*", "vite.config.ts"]
+  "include": ["src/**/*", "eslint-rules/**/*", "vite.config.ts", "eslint-custom-rules"]
 }
