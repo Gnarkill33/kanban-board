@@ -1,4 +1,5 @@
 import { ButtonContainer } from './Button.styles'
+
 export interface IButtonProps {
   title: string
   type?: 'button' | 'submit' | 'reset'
