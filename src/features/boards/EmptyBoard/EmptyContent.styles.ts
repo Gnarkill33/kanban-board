@@ -15,10 +15,8 @@ export const ContentWrapper = styled.div`
   gap: 33px;
   flex-direction: column;
   align-items: center;
-  button {
-    width: 245px;
-  }
 `
+
 export const Title = styled.h1`
   color: ${colors.mediumGrey};
   font-weight: 400;
