@@ -2,8 +2,7 @@ import styled from 'styled-components'
 import { colors } from '@vars/colors'
 
 export const TaskWrapper = styled.div`
-  position: absolute;
-  padding: 23px 23px 23px 23px;
+  padding: 23px 16px;
   width: 280px;
   height: fit-content;
   border-radius: 8px;
