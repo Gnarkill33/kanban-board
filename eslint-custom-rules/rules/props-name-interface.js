@@ -5,7 +5,7 @@ module.exports = {
     type: 'problem',
     docs: {
       description: '"Props" suffix for interface names related to component props',
-      recommended: 'warn',
+      recommended: 'error',
     },
     fixable: 'code',
     schema: [],
