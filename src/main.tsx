@@ -4,7 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import App from './App'
 import { store } from './app/store'
-import './index.css'
+import { GlobalStyle } from './styles/GlobalStyle.styles'
 import { AuthProvider } from './providers'
 import { LoginPage } from './pages'
 
@@ -30,6 +30,7 @@ if (container) {
       <Provider store={store}>
         <AuthProvider>
           <RouterProvider router={router} />
+          <GlobalStyle />
         </AuthProvider>
       </Provider>
     </React.StrictMode>

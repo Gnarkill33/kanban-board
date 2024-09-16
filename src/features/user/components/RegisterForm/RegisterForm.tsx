@@ -1,9 +1,14 @@
 import { useForm } from 'react-hook-form'
-import { Button, Input } from '../../../../components'
-import { FormValues } from '../../../../models'
-import { Wrapper } from '../../components'
+import { Button, Input } from '@components'
+import { FormValues } from '@models'
+import { Wrapper } from '@features/user/components'
 
-export const RegisterForm = ({ isLoading, sendAuth }) => {
+interface IRegisterFormProps {
+  isLoading: boolean
+  sendAuth: (authData: FormValues) => {}
+}
+
+export const RegisterForm = ({ isLoading, sendAuth }: IRegisterFormProps) => {
   const { register, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: {
       username: '',

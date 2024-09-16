@@ -1,4 +1,4 @@
-import { colors } from '../../vars/colors'
+import { colors } from '@vars/colors'
 import styled from 'styled-components'
 
 export const Container = styled.div`
@@ -30,4 +30,8 @@ export const ToggleButton = styled.button<{ $isActive: boolean }>`
   &:hover {
     opacity: 0.7;
   }
+`
+export const AppLogo = styled.div`
+  margin-bottom: 70px;
+  align-self: center;
 `

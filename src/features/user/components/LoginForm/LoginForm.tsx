@@ -1,9 +1,14 @@
 import { useForm } from 'react-hook-form'
-import { Input, Button } from '../../../../components'
-import { FormValues } from '../../../../models'
-import { Wrapper } from '../../components'
+import { Input, Button } from '@components'
+import { FormValues } from '@/models'
+import { Wrapper } from '@features/user/components/'
 
-export const LoginForm = ({ isLoading, sendAuth }) => {
+interface ILoginFormProps {
+  isLoading: boolean
+  sendAuth: (authData: FormValues) => {}
+}
+
+export const LoginForm = ({ isLoading, sendAuth }: ILoginFormProps) => {
   const { register, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: {
       email: '',
@@ -19,7 +24,7 @@ export const LoginForm = ({ isLoading, sendAuth }) => {
           type='text'
           name='email'
           register={register}
-          placeholder='exampl@gmail.com'
+          placeholder='example@gmail.com'
         />
         <Input
           title='Пароль'

@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { colors } from '../../vars/colors'
+import { colors } from '@vars/colors'
 
 export const ButtonContainer = styled.button<{ disabled?: boolean }>`
   padding: 14px;

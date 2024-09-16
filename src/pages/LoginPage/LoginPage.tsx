@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Logo } from '../../components'
-import { useAppDispatch } from '../../app/hooks'
-import { useLoginUserMutation, useRegisterUserMutation } from '../../features/user/userApiSlice'
-import { addAuthUser } from '../../features/user/userSlice'
-import { FormValues } from '../../models'
-import { ToggleButton, Container, ContainerLinks, Wrapper } from './LoginPage.styles'
-import { LoginForm, RegisterForm } from '../../features/user/components'
+import { Logo } from '@components'
+import { useAppDispatch } from '@/app/hooks'
+import { useLoginUserMutation, useRegisterUserMutation } from '@features/user/userApiSlice'
+import { addAuthUser } from '@features/user/userSlice'
+import { FormValues } from '@models'
+import { ToggleButton, Container, ContainerLinks, Wrapper, AppLogo } from './LoginPage.styles'
+import { LoginForm, RegisterForm } from '@features/user/components'
 
 export const LoginPage = () => {
   const dispatch = useAppDispatch()
@@ -39,7 +39,9 @@ export const LoginPage = () => {
   return (
     <Container>
       <Wrapper>
-        <Logo marginBottom='80px' />
+        <AppLogo>
+          <Logo />
+        </AppLogo>
         <ContainerLinks>
           <ToggleButton
             $isActive={isLogin}

@@ -1,6 +1,6 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
+import { axiosBaseQuery } from '@app/axiosBaseQuery'
 import { BoardsApiResponse } from './Boards.types'
-import { axiosBaseQuery } from '../../app/axiosBaseQuery'
 
 export const boardsApiSlice = createApi({
   baseQuery: axiosBaseQuery({ endPointSuffix: `boards` }),
