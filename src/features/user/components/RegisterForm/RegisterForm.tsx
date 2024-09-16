@@ -9,7 +9,7 @@ interface IRegisterFormProps {
 }
 
 export const RegisterForm = ({ isLoading, sendAuth }: IRegisterFormProps) => {
-  const { register, handleSubmit, reset } = useForm<FormValues>({
+  const { register, handleSubmit } = useForm<FormValues>({
     defaultValues: {
       username: '',
       email: '',
