@@ -6,18 +6,18 @@ import { IAuthProviderProps } from './AuthProvider.types'
 
 export const AuthProvider = (props: IAuthProviderProps) => {
   const token = localStorage.getItem('token')
-  const [getUser, { isLoading, isError, error, data }] = useLazyGetUserQuery()
+  const [getUser, { data }] = useLazyGetUserQuery()
   const dispatch = useAppDispatch()
 
   useEffect(() => {
     if (token) {
       getUser()
     }
-  }, [])
+  }, [token, getUser])
 
   useEffect(() => {
     data && dispatch(addAuthUser(data))
-  }, [data])
+  }, [data, dispatch])
 
   return <>{props.children}</>
 }

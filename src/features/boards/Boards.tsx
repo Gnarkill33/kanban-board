@@ -1,8 +1,9 @@
 import { useGetBoardsQuery } from './boardsApiSlice'
 
 export const Boards = () => {
-
   const { data, isError, isLoading, isSuccess } = useGetBoardsQuery()
+
+  console.log(data)
 
   if (isError) {
     return (
@@ -21,11 +22,7 @@ export const Boards = () => {
   }
 
   if (isSuccess) {
-    return (
-      <div>
-        Доска
-      </div>
-    )
+    return <div>Доска</div>
   }
 
   return null
