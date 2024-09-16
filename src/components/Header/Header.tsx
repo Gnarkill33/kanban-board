@@ -3,17 +3,22 @@ import React from 'react'
 
 const Header = () => {
   return (
-  <Wrapper>
-      <SiteTitle>Platform Launch</SiteTitle>
-      <ButtonContainer>
-        <StyledButton>
-          Добавить задачу
-          <SvgImage src="" alt="Icon" />
-        </StyledButton>
-      </ButtonContainer>
+    <Wrapper>
+      <div style={{ width: '300px' }}>{/* картинка */}</div>
+      <div style={{ justifyContent: 'space-between' }}>
+        <SiteTitle>Platform Launch</SiteTitle>
+        <ButtonContainer>
+          <StyledButton>
+            Добавить задачу
+            <SvgImage
+              src=''
+              alt='Icon'
+            />
+          </StyledButton>
+        </ButtonContainer>
+      </div>
     </Wrapper>
-  );
-};
-
+  )
+}
 
 export default Header
