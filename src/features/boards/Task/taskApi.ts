@@ -8,7 +8,7 @@ export const taskApi = createApi({
   tagTypes: ['Task'],
   endpoints: build => ({
     getITasks: build.query<TasksApiResponse, void>({
-      query: (columnId) => ({ url: 'by-column/' + columnId}),
+      query: columnId => ({ url: 'by-column/' + columnId }),
     }),
   }),
 })
