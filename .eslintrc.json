@@ -6,7 +6,7 @@
   "root": true,
   "ignorePatterns": ["dist"],
   "rules": {
-    "custom-rules/props-name-interface": "warn",
+    "custom-rules/props-name-interface": "error",
     "@typescript-eslint/no-restricted-imports": [
       2,
       {
