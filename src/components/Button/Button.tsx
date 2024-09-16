@@ -7,7 +7,7 @@ export interface IButtonProps {
   width?: string
 }
 
-export const Button = ({ width='245', title, isDisabled, type = 'submit' }: IButtonProps) => {
+export const Button = ({ width, title, isDisabled, type = 'submit' }: IButtonProps) => {
   return (
     <ButtonContainer
       width={width}
