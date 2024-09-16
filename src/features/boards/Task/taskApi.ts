@@ -7,10 +7,10 @@ export const taskApi = createApi({
   reducerPath: 'taskApi',
   tagTypes: ['Task'],
   endpoints: build => ({
-    getTasks: build.query<TasksApiResponse, void>({
+    getITasks: build.query<TasksApiResponse, void>({
       query: (columnId) => ({ url: 'by-column/' + columnId}),
     }),
   }),
 })
 
-export const { useGetTasksQuery } = taskApi
+export const { useGetITasksQuery } = taskApi

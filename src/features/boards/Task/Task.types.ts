@@ -1,4 +1,4 @@
-export interface ITask {
+export interface ITaskProps {
     id: string
     title: string
     description: string
@@ -7,6 +7,6 @@ export interface ITask {
   }
 
   export interface TasksApiResponse {
-    data: ITask[]
+    data: ITaskProps[]
   }
   

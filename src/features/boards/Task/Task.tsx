@@ -1,10 +1,10 @@
 import { TaskWrapper, Title, TotalSubtasks } from './Task.styles'
-import { ITask } from './Task.types'
+import { ITaskProps } from './Task.types'
 
 
-const Task = (props: ITask) => (
+const Task = ({ title }: ITaskProps) => (
   <TaskWrapper>
-    <Title>{props.title}</Title>
+    <Title>{title}</Title>
     <TotalSubtasks>2 из 2 подзадач</TotalSubtasks>
   </TaskWrapper>
 )
