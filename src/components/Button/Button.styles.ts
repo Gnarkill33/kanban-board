@@ -8,7 +8,7 @@ export const ButtonContainer = styled.button<{ disabled?: boolean, width?: strin
   border-radius: 16px;
   cursor: pointer;
   opacity: ${props => (props.disabled ? 0.3 : 1)};
-  width: ${props => (props.width ? '245px' : '146px')};
+  width: ${props => props.width}px;
 
   &:hover {
     opacity: 0.7;
