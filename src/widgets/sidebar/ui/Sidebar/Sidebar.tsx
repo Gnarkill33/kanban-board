@@ -1,0 +1,58 @@
+import {
+  SidebarContainer,
+  LogoLink,
+  QuantityBoards,
+  HideSidebarButton,
+  NewBoardButton,
+  IconBoard,
+} from './Sidebar.styles'
+import { Logo } from '@components'
+import SidebarItem from '../SidebarItem/SidebarItem'
+import ThemeToggler from '../ThemeToggler/ThemeToggler'
+import { useGetBoardsQuery } from '../../api/boardsApiSlice'
+
+export const Sidebar = () => {
+  const { data, isLoading, isSuccess } = useGetBoardsQuery()
+
+  if (isLoading) {
+    return (
+      <div>
+        <h1>Loading...</h1>
+      </div>
+    )
+  }
+
+  if (isSuccess) {
+    return (
+      <SidebarContainer>
+        <LogoLink to='/'>
+          <Logo />
+        </LogoLink>
+        <QuantityBoards>ВСЕ ДОСКИ ({data.length})</QuantityBoards>
+        <nav>
+          <ul>
+            {data.map(board => (
+              <SidebarItem
+                key={board.id}
+                title={board.title}
+              />
+            ))}
+          </ul>
+        </nav>
+        <NewBoardButton>
+          <IconBoard />
+          Создать новую доску
+        </NewBoardButton>
+        <ThemeToggler
+          marginTop='auto'
+          marginRight='auto'
+          marginBottom='22px'
+          marginLeft='auto'
+        />
+        <HideSidebarButton />
+      </SidebarContainer>
+    )
+  }
+
+  return null
+}
