@@ -9,5 +9,4 @@ const Task = ({ title }: ITaskProps) => {
     <TotalSubtasks>2 из 2 подзадач</TotalSubtasks>
   </TaskWrapper>
 }
-
 export default Task
