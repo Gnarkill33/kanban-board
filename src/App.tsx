@@ -10,7 +10,7 @@ const App = () => {
       <Sidebar boards={mockForSidebar} />
       <Header />
       <Boards />
-      <Task />
+      <Task title="Название задачи"/>
     </div>
   )
 }
