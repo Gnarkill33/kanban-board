@@ -13,7 +13,8 @@ export const AuthProvider = (props: IAuthProviderProps) => {
     if (token) {
       getUser()
     }
-  }, [token, getUser])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     data && dispatch(addAuthUser(data))

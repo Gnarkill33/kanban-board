@@ -1,9 +1,8 @@
 import { useGetBoardsQuery } from './boardsApiSlice'
 
 export const Boards = () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { data, isError, isLoading, isSuccess } = useGetBoardsQuery()
-
-  console.log(data)
 
   if (isError) {
     return (
