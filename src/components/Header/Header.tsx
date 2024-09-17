@@ -1,24 +1,25 @@
-import { Wrapper, SiteTitle, ButtonContainer, StyledButton, SvgImage } from './Header.styles'
+import { Button } from '../Button/Button';
+import { Wrapper, Title, ButtonContainer, StyledButton, SvgImage, TitleButtonContainer } from './Header.styles'
 import React from 'react'
 
 const Header = () => {
   return (
     <Wrapper>
       <div style={{ width: '300px' }}>{/* картинка */}</div>
-      <div style={{ justifyContent: 'space-between' }}>
-        <SiteTitle>Platform Launch</SiteTitle>
+      <TitleButtonContainer>
+        <Title>Platform Launch</Title>
         <ButtonContainer>
-          <StyledButton>
-            Добавить задачу
-            <SvgImage
-              src=''
-              alt='Icon'
-            />
-          </StyledButton>
+        <Button
+                    title='Добавить задачу'
+                    type='submit'
+                    isDisabled={false}
+                />
         </ButtonContainer>
-      </div>
+      </TitleButtonContainer>
     </Wrapper>
   )
 }
+
+
 
 export default Header
