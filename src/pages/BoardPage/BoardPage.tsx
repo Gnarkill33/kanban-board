@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { Sidebar } from '@/widgets/sidebar/ui'
-import EmptyBoard from '@/features/boards/EmptyBoard/EmptyBoard'
+import EmptyContent from '@/features/boards/EmptyBoard/EmptyContent'
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
 
 export const BoardPage = () => {
@@ -44,7 +44,7 @@ export const BoardPage = () => {
           ></Button>
         </AnimatePresence>
       )}
-      <EmptyBoard />
+      <EmptyContent type='emptyProject' />
     </Container>
   )
 }
