@@ -11,7 +11,11 @@ import SidebarItem from '../SidebarItem/SidebarItem'
 import ThemeToggler from '../ThemeToggler/ThemeToggler'
 import { useGetBoardsQuery } from '../../api/boardsApiSlice'
 
-export const Sidebar = () => {
+interface ISidebarProps {
+  toggleVisibleSidebar: () => void
+}
+
+export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
   const { data, isLoading, isSuccess } = useGetBoardsQuery()
 
   if (isLoading) {
@@ -49,7 +53,7 @@ export const Sidebar = () => {
           marginBottom='22px'
           marginLeft='auto'
         />
-        <HideSidebarButton />
+        <HideSidebarButton onClick={toggleVisibleSidebar} />
       </SidebarContainer>
     )
   }

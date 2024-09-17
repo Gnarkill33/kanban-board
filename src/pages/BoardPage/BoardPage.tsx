@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { Sidebar } from '@/widgets/sidebar/ui'
+import EmptyBoard from '@/features/boards/EmptyBoard/EmptyBoard'
+import { Button, Container, ContainerMotion } from './BoardPage.styles'
+
+export const BoardPage = () => {
+  const [isVisibleSidebar, setIsVisibleSidebar] = useState(false)
+
+  useEffect(() => {
+    const isSideBar = localStorage.getItem('isSideBar')
+    if (isSideBar) {
+      setIsVisibleSidebar(JSON.parse(isSideBar))
+    }
+  }, [])
+
+  const toggleVisibleSidebar = () => {
+    setIsVisibleSidebar(!isVisibleSidebar)
+    localStorage.setItem('isSideBar', JSON.stringify(!isVisibleSidebar))
+  }
+
+  return (
+    <Container className='main'>
+      <AnimatePresence>
+        {isVisibleSidebar && (
+          <ContainerMotion
+            initial={{ x: -300, opacity: 0, height: '100vh' }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -300, opacity: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <Sidebar toggleVisibleSidebar={toggleVisibleSidebar} />
+          </ContainerMotion>
+        )}
+      </AnimatePresence>
+      {!isVisibleSidebar && (
+        <AnimatePresence>
+          <Button
+            initial={{ x: 0, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -54, opacity: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            onClick={toggleVisibleSidebar}
+          ></Button>
+        </AnimatePresence>
+      )}
+      <EmptyBoard />
+    </Container>
+  )
+}
