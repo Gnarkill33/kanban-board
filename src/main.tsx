@@ -2,18 +2,17 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Provider } from 'react-redux'
-import App from './App'
 import { store } from './app/store'
 import { GlobalStyle } from './styles/GlobalStyle.styles'
 import { AuthProvider } from './providers'
-import { LoginPage } from './pages'
+import { LoginPage, BoardPage } from './pages'
 
 const container = document.getElementById('root')
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <App />,
+    element: <BoardPage />,
     children: [],
   },
   {
