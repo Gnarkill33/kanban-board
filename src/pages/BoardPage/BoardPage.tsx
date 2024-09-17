@@ -8,15 +8,15 @@ export const BoardPage = () => {
   const [isVisibleSidebar, setIsVisibleSidebar] = useState(false)
 
   useEffect(() => {
-    const isSideBar = localStorage.getItem('isSideBar')
-    if (isSideBar) {
-      setIsVisibleSidebar(JSON.parse(isSideBar))
+    const isSidebarOpened = localStorage.getItem('isSidebarOpened')
+    if (isSidebarOpened) {
+      setIsVisibleSidebar(JSON.parse(isSidebarOpened))
     }
   }, [])
 
   const toggleVisibleSidebar = () => {
     setIsVisibleSidebar(!isVisibleSidebar)
-    localStorage.setItem('isSideBar', JSON.stringify(!isVisibleSidebar))
+    localStorage.setItem('isSidebarOpened', JSON.stringify(!isVisibleSidebar))
   }
 
   return (
