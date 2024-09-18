@@ -3,8 +3,13 @@ import { Button, Input } from '@components'
 import { FormValues } from '@models'
 import { Wrapper } from '@features/user/components'
 
-export const RegisterForm = ({ isLoading, sendAuth }) => {
-  const { register, handleSubmit, reset } = useForm<FormValues>({
+interface IRegisterFormProps {
+  isLoading: boolean
+  sendAuth: (authData: FormValues) => {}
+}
+
+export const RegisterForm = ({ isLoading, sendAuth }: IRegisterFormProps) => {
+  const { register, handleSubmit } = useForm<FormValues>({
     defaultValues: {
       username: '',
       email: '',

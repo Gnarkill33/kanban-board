@@ -1,16 +1,12 @@
 {
-  "extends": [
-    "eslint:recommended",
-    "react-app",
-    "plugin:react/jsx-runtime",
-    "prettier"
-  ],
+  "extends": ["eslint:recommended", "react-app", "plugin:react/jsx-runtime", "prettier"],
   "parser": "@typescript-eslint/parser",
   "parserOptions": { "project": true, "tsconfigRootDir": "./" },
-  "plugins": ["@typescript-eslint"],
+  "plugins": ["@typescript-eslint", "custom-rules"],
   "root": true,
   "ignorePatterns": ["dist"],
   "rules": {
+    "custom-rules/props-name-interface": "error",
     "@typescript-eslint/no-restricted-imports": [
       2,
       {

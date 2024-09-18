@@ -1,11 +1,11 @@
 import { SidebarItemContainer, SidebarLink, IconBoard } from './SidebarItem.styles'
 
-const SidebarItem = ({ boardName }: { boardName: string }) => {
+const SidebarItem = ({ title }: { title: string }) => {
   return (
     <SidebarItemContainer>
       <SidebarLink to='boards/:id'>
         <IconBoard />
-        {boardName}
+        {title}
       </SidebarLink>
     </SidebarItemContainer>
   )

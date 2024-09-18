@@ -12,9 +12,8 @@ export const LoginPage = () => {
   const dispatch = useAppDispatch()
   const [isLogin, setIsLogin] = useState(true)
 
-  const [loginUser, { isLoading: isLoadingLogin, isError: isErrorLogin, error: errorLogin }] = useLoginUserMutation()
-  const [registerUser, { isLoading: isLoadingRegister, isError: isErrorRegister, error: errorRegister }] =
-    useRegisterUserMutation()
+  const [loginUser, { isLoading: isLoadingLogin }] = useLoginUserMutation()
+  const [registerUser, { isLoading: isLoadingRegister }] = useRegisterUserMutation()
 
   const navigate = useNavigate()
 
