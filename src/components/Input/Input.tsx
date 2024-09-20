@@ -1,7 +1,16 @@
 import { LabelContainer, InputContainer, DeleteButton, InputWrapper } from './Input.styles'
 import { IInputProps } from './Input.types'
 
-export const Input = ({ name, title, register, type = 'text', placeholder, withDeleteButton }: IInputProps) => {
+export const Input = ({
+  name,
+  title,
+  register,
+  type = 'text',
+  placeholder,
+  withDeleteButton,
+  deleteOnClick,
+  index,
+}: IInputProps) => {
   return (
     <LabelContainer id={`${name}`}>
       {title}
@@ -12,7 +21,9 @@ export const Input = ({ name, title, register, type = 'text', placeholder, withD
           //@ts-ignore
           {...register(`${name}`)}
         />
-        {withDeleteButton && <DeleteButton>&#10005;</DeleteButton>}
+        {withDeleteButton && (
+          <DeleteButton onClick={event => deleteOnClick && deleteOnClick(event, index)}>&#10005;</DeleteButton>
+        )}
       </InputWrapper>
     </LabelContainer>
   )

@@ -8,4 +8,6 @@ export interface IInputProps {
   type?: string
   placeholder: string
   withDeleteButton?: boolean
+  deleteOnClick?: (event: React.FormEvent, index: number | undefined) => void
+  index?: number
 }

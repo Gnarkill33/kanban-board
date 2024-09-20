@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { Sidebar } from '@/widgets/sidebar/ui'
-import EmptyContent from '@/features/boards/EmptyBoard/EmptyContent'
+import EmptyContent from '@/features/boards/components/EmptyBoard/EmptyContent'
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
+import { EditBoardModal } from '@/features/boards/components/EditBoardModal/EditBoardModal'
 
 export const BoardPage = () => {
   const [isVisibleSidebar, setIsVisibleSidebar] = useState(false)
@@ -46,6 +47,7 @@ export const BoardPage = () => {
         </AnimatePresence>
       )}
       <EmptyContent type='emptyProject' />
+      <EditBoardModal />
       <Outlet />
     </Container>
   )

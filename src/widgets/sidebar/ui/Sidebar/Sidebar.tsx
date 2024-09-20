@@ -9,7 +9,7 @@ import {
 import { Logo } from '@components'
 import SidebarItem from '../SidebarItem/SidebarItem'
 import ThemeToggler from '../ThemeToggler/ThemeToggler'
-import { useGetBoardsQuery } from '../../api/boardsApiSlice'
+import { useGetBoardsQuery } from '@features/boards/api/boardsApiSlice'
 
 interface ISidebarProps {
   toggleVisibleSidebar: () => void
