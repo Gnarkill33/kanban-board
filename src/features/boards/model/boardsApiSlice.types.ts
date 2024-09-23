@@ -5,16 +5,16 @@ export interface IBoardsApiResponse {
   userId: string
 }
 
-export interface ITasks {
+export interface ITask {
   id: string
   title: string
   description: string
   status: string
   columnId: string
-  subtasks: ISubtasks[]
+  subtasks: ISubtask[]
 }
 
-export interface ISubtasks {
+export interface ISubtask {
   taskId: string
   title: string
   description: string
@@ -26,7 +26,7 @@ export interface IColumn {
   title: string
   description: string
   boardId?: string
-  tasks?: ITasks[]
+  tasks?: ITask[]
 }
 
 export interface IBoardShares {

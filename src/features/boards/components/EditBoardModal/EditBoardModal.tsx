@@ -1,9 +1,8 @@
 import { useUpdateBoardMutation } from '@features/boards/api/boardsApiSlice'
 import { Button, Input, ModalWrapper } from '@/components'
 import { useFieldArray, useForm } from 'react-hook-form'
-import { ColumnContainer } from './EditBoardModal.styles'
+import { ColumnContainer, Form } from './EditBoardModal.styles'
 import { IBoardUpdateApiResponse } from '@features/boards/model/boardsApiSlice.types'
-import { Wrapper } from '../Wrapper/Wrapper '
 
 export const EditBoardModal = () => {
   const dataBoard = {
@@ -68,46 +67,44 @@ export const EditBoardModal = () => {
 
   return (
     <ModalWrapper title={`Редактировать доску ${dataBoard.title}`}>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Wrapper>
-          <Input
-            name='title'
-            title='Название'
-            type='text'
-            //@ts-ignore
-            register={register}
-          />
+      <Form onSubmit={handleSubmit(onSubmit)}>
+        <Input
+          name='title'
+          title='Название'
+          type='text'
+          //@ts-ignore
+          register={register}
+        />
 
-          <ColumnContainer>
-            {fields.map((field, index) => {
-              return (
-                <Input
-                  key={index}
-                  name={`columns.${index}.title`}
-                  placeholder='Название колонки'
-                  withDeleteButton
-                  //@ts-ignore
-                  register={register}
-                  index={index}
-                  onDeleteClick={deleteColumnHandler}
-                />
-              )
-            })}
-            <Button
-              type='button'
-              title='+ Добавить новую колонку'
-              isDisabled={false}
-              secondary
-              onClick={addNewColumnHandler}
-            />
-          </ColumnContainer>
-
+        <ColumnContainer>
+          {fields.map((field, index) => {
+            return (
+              <Input
+                key={index}
+                name={`columns.${index}.title`}
+                placeholder='Название колонки'
+                withDeleteButton
+                //@ts-ignore
+                register={register}
+                index={index}
+                onDeleteClick={deleteColumnHandler}
+              />
+            )
+          })}
           <Button
-            title='Сохранить'
-            isDisabled={isLoading}
+            type='button'
+            title='+ Добавить новую колонку'
+            isDisabled={false}
+            secondary
+            onClick={addNewColumnHandler}
           />
-        </Wrapper>
-      </form>
+        </ColumnContainer>
+
+        <Button
+          title='Сохранить'
+          isDisabled={isLoading}
+        />
+      </Form>
     </ModalWrapper>
   )
 }

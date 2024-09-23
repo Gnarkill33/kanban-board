@@ -20,3 +20,11 @@ export const AddColumnButton = styled.button`
     background: rgba(99, 95, 199, 0.25);
   }
 `
+
+export const Form = styled.form`
+  display: flex;
+  flex-direction: column;
+  button {
+    margin-top: 5px;
+  }
+`
