@@ -1,23 +1,43 @@
-export interface BoardsApiResponse {
+export interface IBoardsApiResponse {
   id: string
   title: string
   description: string
   userId: string
 }
 
-export interface Column {
+export interface ITasks {
+  id: string
+  title: string
+  description: string
+  status: string
+  columnId: string
+  subtasks: ISubtasks[]
+}
+
+export interface ISubtasks {
+  taskId: string
+  title: string
+  description: string
+  status: string
+}
+
+export interface IColumn {
   id?: string
   title: string
   description: string
   boardId?: string
-  tasks?: []
+  tasks?: ITasks[]
 }
 
-export interface BoardUpdateApiResponse {
-  id?: string
+export interface IBoardShares {
+  userId: string
+}
+
+export interface IBoardUpdateApiResponse {
+  id: string
   title: string
   description: string
-  userId?: string
-  columns?: Column[]
-  boardShares?: []
+  userId: string
+  columns?: IColumn[]
+  boardShares?: IBoardShares[]
 }

@@ -5,14 +5,24 @@ export interface IButtonProps {
   type?: 'button' | 'submit' | 'reset'
   isDisabled: boolean
   width?: string
+  secondary?: boolean
+  onClick?: () => void
 }
 
-export const Button = ({ width, title, isDisabled, type = 'submit' }: IButtonProps) => {
+export const Button = ({ width, title, isDisabled, type = 'submit', secondary = false, onClick }: IButtonProps) => {
+  const onClickButton = (event: React.FormEvent) => {
+    if (onClick) {
+      event.preventDefault()
+      onClick()
+    }
+  }
   return (
     <ButtonContainer
       width={width}
       disabled={isDisabled}
       type={type}
+      $secondary={secondary}
+      onClick={onClickButton}
     >
       {title}
     </ButtonContainer>

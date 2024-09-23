@@ -4,7 +4,7 @@ import { colors } from '@vars/colors'
 export const ColumnContainer = styled.div`
   display: flex;
   flex-direction: column;
-  margin: 24px 0 2px 0;
+  margin: 24px 0 20px 0;
 `
 
 export const AddColumnButton = styled.button`

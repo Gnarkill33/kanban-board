@@ -47,7 +47,7 @@ export const BoardPage = () => {
         </AnimatePresence>
       )}
       <EmptyContent type='emptyProject' />
-      <EditBoardModal />
+      {/* <EditBoardModal /> */}
       <Outlet />
     </Container>
   )
