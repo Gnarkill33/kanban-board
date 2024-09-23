@@ -6,7 +6,7 @@ import { store } from './app/store'
 import { GlobalStyle } from './styles/GlobalStyle.styles'
 import { AuthProvider } from './providers'
 import { LoginPage, BoardPage } from './pages'
-import { Board } from '@features/boards/Board/Board'
+import { Board } from '@/features/boards/components/Board/Board'
 
 const container = document.getElementById('root')
 

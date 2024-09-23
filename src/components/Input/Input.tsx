@@ -1,7 +1,28 @@
+import { FormValues } from '@/models'
 import { LabelContainer, InputContainer, DeleteButton, InputWrapper } from './Input.styles'
-import { IInputProps } from './Input.types'
+import { UseFormRegister } from 'react-hook-form'
 
-export const Input = ({ name, title, register, type = 'text', placeholder, withDeleteButton }: IInputProps) => {
+export interface IInputProps {
+  name: string
+  title: string
+  register: UseFormRegister<FormValues>
+  type?: string
+  placeholder: string
+  withDeleteButton?: boolean
+  onDeleteClick?: (event: React.FormEvent, index?: number) => void
+  index?: number
+}
+
+export const Input = ({
+  name,
+  title,
+  register,
+  type = 'text',
+  placeholder,
+  withDeleteButton,
+  onDeleteClick,
+  index,
+}: IInputProps) => {
   return (
     <LabelContainer id={`${name}`}>
       {title}
@@ -12,7 +33,9 @@ export const Input = ({ name, title, register, type = 'text', placeholder, withD
           //@ts-ignore
           {...register(`${name}`)}
         />
-        {withDeleteButton && <DeleteButton>&#10005;</DeleteButton>}
+        {withDeleteButton && (
+          <DeleteButton onClick={event => onDeleteClick && onDeleteClick(event, index)}>&#10005;</DeleteButton>
+        )}
       </InputWrapper>
     </LabelContainer>
   )
