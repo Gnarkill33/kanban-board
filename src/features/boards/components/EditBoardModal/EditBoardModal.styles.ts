@@ -1,10 +1,11 @@
 import styled from 'styled-components'
+
 import { colors } from '@vars/colors'
 
 export const ColumnContainer = styled.div`
   display: flex;
   flex-direction: column;
-  margin: 24px 0 2px 0;
+  margin: 24px 0 20px 0;
 `
 
 export const AddColumnButton = styled.button`
@@ -18,5 +19,13 @@ export const AddColumnButton = styled.button`
 
   &:hover {
     background: rgba(99, 95, 199, 0.25);
+  }
+`
+
+export const Form = styled.form`
+  display: flex;
+  flex-direction: column;
+  button {
+    margin-top: 5px;
   }
 `

@@ -1,0 +1,23 @@
+import styled from 'styled-components'
+
+import { colors } from '@vars/colors'
+
+export const ColumnContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin: 24px 0 2px 0;
+`
+
+export const AddColumnButton = styled.button`
+  margin: 0 0 24px 0;
+  padding: 14px;
+  background-color: rgba(99, 95, 199, 0.1);
+  color: ${colors.mainPurple};
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(99, 95, 199, 0.25);
+  }
+`

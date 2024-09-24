@@ -1,5 +1,6 @@
 export const colors = {
   mainPurple: '#635FC7',
+  secondaryPurpleLight: '#635FC71A',
   mainPurpleHover: '#A8A4FF',
   black: '#000112',
   veryDarkGrey: '#20212C',

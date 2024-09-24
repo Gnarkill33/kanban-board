@@ -1,4 +1,5 @@
 import { FunctionComponent } from 'react'
+
 import { ModalProps } from './ModalWrapper.types'
 import { Overlay, Container, Title } from './ModalWrapper.styles'
 

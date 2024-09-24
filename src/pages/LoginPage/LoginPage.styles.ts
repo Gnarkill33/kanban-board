@@ -1,5 +1,6 @@
-import { colors } from '@vars/colors'
 import styled from 'styled-components'
+
+import { colors } from '@vars/colors'
 
 export const Container = styled.div`
   height: 100vh;

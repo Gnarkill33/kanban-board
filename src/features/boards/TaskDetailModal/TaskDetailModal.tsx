@@ -1,4 +1,5 @@
 import { ModalWrapper } from '@/components/ModalWrapper/ModalWrapper'
+
 import { Title } from './TaskDetailModal.styles'
 
 interface ITaskProps {
