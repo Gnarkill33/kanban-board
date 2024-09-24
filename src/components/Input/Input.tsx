@@ -1,6 +1,8 @@
-import { FormValues } from '@/models'
-import { LabelContainer, InputContainer, DeleteButton, InputWrapper } from './Input.styles'
 import { UseFormRegister } from 'react-hook-form'
+
+import { FormValues } from '@/models'
+
+import { LabelContainer, InputContainer, DeleteButton, InputWrapper } from './Input.styles'
 
 export interface IInputProps {
   name: string

@@ -1,6 +1,7 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit'
 import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
+
 import { boardsApiSlice } from '@features/boards/api/boardsApiSlice'
 import { authUserApiSlice } from '@features/user/userApiSlice'
 import userReducer from '@features/user/userSlice'

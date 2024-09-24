@@ -1,8 +1,11 @@
+import { useFieldArray, useForm } from 'react-hook-form'
+
 import { useUpdateBoardMutation } from '@features/boards/api/boardsApiSlice'
 import { Button, Input, ModalWrapper } from '@/components'
-import { useFieldArray, useForm } from 'react-hook-form'
-import { ColumnContainer, Form } from './EditBoardModal.styles'
 import { IBoardUpdateApiResponse } from '@features/boards/model/boardsApiSlice.types'
+
+import { ColumnContainer, Form } from './EditBoardModal.styles'
+
 
 export const EditBoardModal = () => {
   const dataBoard = {

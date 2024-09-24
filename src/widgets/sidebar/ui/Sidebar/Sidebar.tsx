@@ -1,3 +1,6 @@
+import { Logo } from '@components'
+import { useGetBoardsQuery } from '@features/boards/api/boardsApiSlice'
+
 import {
   SidebarContainer,
   LogoLink,
@@ -6,10 +9,9 @@ import {
   NewBoardButton,
   IconBoard,
 } from './Sidebar.styles'
-import { Logo } from '@components'
+
 import SidebarItem from '../SidebarItem/SidebarItem'
 import ThemeToggler from '../ThemeToggler/ThemeToggler'
-import { useGetBoardsQuery } from '@features/boards/api/boardsApiSlice'
 
 interface ISidebarProps {
   toggleVisibleSidebar: () => void

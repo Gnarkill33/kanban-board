@@ -1,12 +1,15 @@
-import React from 'react'
+import * as React from 'react'
+
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Provider } from 'react-redux'
+
+import { Board } from '@/features/boards/components/Board/Board'
+
 import { store } from './app/store'
 import { GlobalStyle } from './styles/GlobalStyle.styles'
 import { AuthProvider } from './providers'
 import { LoginPage, BoardPage } from './pages'
-import { Board } from '@/features/boards/components/Board/Board'
 
 const container = document.getElementById('root')
 

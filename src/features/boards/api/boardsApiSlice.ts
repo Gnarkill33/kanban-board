@@ -1,4 +1,5 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
+
 import { axiosBaseQuery } from '@app/axiosBaseQuery'
 import { IBoardsApiResponse, IBoardUpdateApiResponse } from '@features/boards/model/boardsApiSlice.types'
 
