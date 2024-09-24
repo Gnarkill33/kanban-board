@@ -12,4 +12,6 @@ export const colors = {
   white: '#FFFFFF',
   red: '#EA5555',
   redHover: '#FF9898',
+  moderatelyTurquoise: '#49c4e5',
+  silverGrey: '#828Fa3',
 }

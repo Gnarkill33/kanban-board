@@ -6,6 +6,7 @@ import { AnimatePresence } from 'framer-motion'
 import { Sidebar } from '@/widgets/sidebar/ui'
 import EmptyContent from '@/features/boards/components/EmptyBoard/EmptyContent'
 import { EditBoardModal } from '@/features/boards/components/EditBoardModal/EditBoardModal'
+import Column from '@/features/boards/Column/Column'
 
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
 
@@ -50,7 +51,7 @@ export const BoardPage = () => {
         </AnimatePresence>
       )}
       <EmptyContent type='emptyProject' />
-      {/* <EditBoardModal /> */}
+      <Column title='БЭКЛОГ' />
       <Outlet />
     </Container>
   )
