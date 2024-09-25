@@ -1,7 +1,5 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
-
 import { axiosBaseQuery } from '@app/axiosBaseQuery'
-
 import { TasksApiResponse } from './Task.types'
 
 export const taskApi = createApi({

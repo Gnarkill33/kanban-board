@@ -1,6 +1,3 @@
-import { Logo } from '@components'
-import { useGetBoardsQuery } from '@features/boards/api/boardsApiSlice'
-
 import {
   SidebarContainer,
   LogoLink,
@@ -9,16 +6,21 @@ import {
   NewBoardButton,
   IconBoard,
 } from './Sidebar.styles'
-
+import { Logo } from '@components'
 import SidebarItem from '../SidebarItem/SidebarItem'
 import ThemeToggler from '../ThemeToggler/ThemeToggler'
+import { useGetBoardsQuery } from '../../api/boardsApiSlice'
+import { AddBoardModal } from '@features/boards/AddBoardModal/AddBoardModal'
+import { useModal } from '@/hooks/useModal'
 
 interface ISidebarProps {
   toggleVisibleSidebar: () => void
 }
 
 export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
-  const { data, isLoading, isSuccess } = useGetBoardsQuery()
+  const { data, isLoading, isSuccess, refetch } = useGetBoardsQuery()
+  
+  const {modalIsOpen, openModal, closeModal} = useModal({onClose: refetch});
 
   if (isLoading) {
     return (
@@ -30,6 +32,8 @@ export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
 
   if (isSuccess) {
     return (
+      <>
+      {modalIsOpen && <AddBoardModal closeModal={closeModal} />}
       <SidebarContainer>
         <LogoLink to='/'>
           <Logo />
@@ -45,7 +49,7 @@ export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
             ))}
           </ul>
         </nav>
-        <NewBoardButton>
+        <NewBoardButton onClick={openModal}>
           <IconBoard />
           Создать новую доску
         </NewBoardButton>
@@ -57,6 +61,7 @@ export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
         />
         <HideSidebarButton onClick={toggleVisibleSidebar} />
       </SidebarContainer>
+      </>
     )
   }
 

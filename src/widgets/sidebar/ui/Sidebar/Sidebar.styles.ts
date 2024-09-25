@@ -1,6 +1,5 @@
 import styled from 'styled-components'
 import { Link } from 'react-router-dom'
-
 import { colors } from '@vars/colors'
 import eyeHideIcon from '@assets/img/eye-hide-icon.svg'
 import Icon from '@assets/img/board-icon.svg?react'
