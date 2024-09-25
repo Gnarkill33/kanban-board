@@ -2,13 +2,9 @@ import Select from 'react-select'
 
 import { ModalWrapper } from '@/components/ModalWrapper/ModalWrapper'
 
-import { Description, StatusSubtasks, Sub, Subtasks, TaskDetailWrapper } from './TaskDetailModal.styles'
-interface ITaskProps {
-  title: string
-  description: string
-  subtasks: string
-  statussubtasks: string
-}
+import { ContainerSubtasks, Description, Status, Subtasks, TaskDetailWrapper } from './TaskDetailModal.styles'
+import { TotalSubtasks } from '../Task/Task.styles'
+import { ITaskDetailModalProps } from './TaskDetailModal.types'
 
 const mockOptions = [
   { value: 'done', label: 'Завершено' },
@@ -26,24 +22,24 @@ const mockSubtasks = [
     title: 'Build UI for search',
   },
 ]
-export const TaskDetailModal = ({ title, description }: ITaskProps) => {
+export const TaskDetailModal = ({ title, description }: ITaskDetailModalProps) => {
   return (
     <ModalWrapper title={title}>
-      <>
-        <TaskDetailWrapper>
-          <Description>{description}1213213</Description>
-          <Sub>2 из 2 подзадач</Sub>
+      <TaskDetailWrapper>
+        <Description>{description}1213213</Description>
+        <ContainerSubtasks>
+          <TotalSubtasks>2 из {mockSubtasks.length} подзадач </TotalSubtasks>
           <Subtasks>
-            {mockSubtasks.map(subtasks => (
-              <div key={subtasks.id}>{subtasks.title}</div>
+            {mockSubtasks.map(subtask => (
+              <div key={subtask.id}>{subtask.title}</div>
             ))}
           </Subtasks>
-          <StatusSubtasks>
-            Статус
-            <Select options={mockOptions} />
-          </StatusSubtasks>
-        </TaskDetailWrapper>
-      </>
+        </ContainerSubtasks>
+        <Status>
+          Статус
+          <Select options={mockOptions} />
+        </Status>
+      </TaskDetailWrapper>
     </ModalWrapper>
   )
 }
