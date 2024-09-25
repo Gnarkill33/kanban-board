@@ -4,7 +4,6 @@ import { AnimatePresence } from 'framer-motion'
 import { Sidebar } from '@/widgets/sidebar/ui'
 import EmptyContent from '@/features/boards/EmptyBoard/EmptyContent'
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
-import TaskDetailModal from '@/features/boards/TaskDetailModal/TaskDetailModal'
 
 export const BoardPage = () => {
   const [isVisibleSidebar, setIsVisibleSidebar] = useState(false)
