@@ -1,9 +1,11 @@
-import Select from 'react-select'
 import { useState } from 'react'
+
+import Select from 'react-select'
 
 import { ModalWrapper } from '@/components/ModalWrapper/ModalWrapper'
 
 import { ContainerSubtasks, Description, Status, Subtasks, TaskDetailWrapper } from './TaskDetailModal.styles'
+
 import { TotalSubtasks } from '../Task/Task.styles'
 
 interface ITaskDetailModalProps {

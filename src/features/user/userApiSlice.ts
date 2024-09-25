@@ -1,6 +1,8 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
-import { axiosBaseQuery } from '../../app/axiosBaseQuery'
+
 import { UserApiResponse, ILoginRequest } from './User.types'
+
+import { axiosBaseQuery } from '../../app/axiosBaseQuery'
 
 export const authUserApiSlice = createApi({
   baseQuery: axiosBaseQuery({ endPointSuffix: `auth/` }),

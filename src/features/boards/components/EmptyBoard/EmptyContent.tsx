@@ -1,5 +1,6 @@
-import { EmptyBoardContainer, ContentWrapper, Title } from './EmptyContent.styles'
 import { Button } from '@/components'
+
+import { EmptyBoardContainer, ContentWrapper, Title } from './EmptyContent.styles'
 import { EmptyBoards, EmptyContentType } from './EmptyContent.types'
 
 interface IEmptyContentProps {
