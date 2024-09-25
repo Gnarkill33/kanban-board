@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
+
 import { Outlet } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
+
 import { Sidebar } from '@/widgets/sidebar/ui'
-import EmptyContent from '@/features/boards/EmptyBoard/EmptyContent'
+import EmptyContent from '@/features/boards/components/EmptyBoard/EmptyContent'
+import Column from '@/features/boards/Column/Column'
+
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
 
 export const BoardPage = () => {
@@ -46,6 +50,7 @@ export const BoardPage = () => {
         </AnimatePresence>
       )}
       <EmptyContent type='emptyProject' />
+      <Column title='БЭКЛОГ' />
       <Outlet />
     </Container>
   )
