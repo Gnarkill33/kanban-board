@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import styled from 'styled-components'
-
 import { colors } from '@/vars/colors'
 import eye from '@assets/img/eye.svg'
 
