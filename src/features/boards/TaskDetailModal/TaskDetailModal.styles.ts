@@ -8,6 +8,12 @@ export const TaskDetailWrapper = styled.div`
   gap: 24px;
 `
 
+export const Description = styled.div`
+  color: ${colors.mediumGrey};
+  font-size: 13px;
+  line-height: 23px;
+`
+
 export const ContainerSubtasks = styled.div`
   color: ${colors.mediumGrey};
   font-size: 12px;
@@ -15,11 +21,7 @@ export const ContainerSubtasks = styled.div`
   flex-direction: column;
   gap: 16px;
 `
-export const Description = styled.div`
-  color: ${colors.mediumGrey};
-  font-size: 13px;
-  line-height: 23px;
-`
+
 export const Subtasks = styled.div`
   color: ${colors.black};
   display: flex;
