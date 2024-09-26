@@ -1,8 +1,8 @@
 import styled from 'styled-components'
 
 import { colors } from '@vars/colors'
-import sunIcon from '@assets/img/sun-icon.svg'
-import moonIcon from '@assets/img/moon-icon.svg'
+import sunIcon from '@assets/icons/sun-icon.svg'
+import moonIcon from '@assets/icons/moon-icon.svg'
 
 export const TogglerContainer = styled.div<{
   $marginTop: string
@@ -53,7 +53,7 @@ export const TogglerLabel = styled.label`
   height: 20px;
 `
 
-export const Input = styled.input.attrs(() => ({ type: 'checkbox' }))`
+export const Input = styled.input.attrs({ type: 'checkbox' })`
   height: 0;
   width: 0;
   opacity: 0;

@@ -30,5 +30,4 @@ export const Title = styled.h1`
   line-height: 23px;
   letter-spacing: 0px;
   text-align: left;
-  color: ${colors.black};
 `
