@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 import Select from 'react-select'
 
 import { ModalWrapper } from '@/components/ModalWrapper/ModalWrapper'
@@ -31,13 +29,7 @@ const mockSubtasks = [
   },
 ]
 
-const TaskDetailModal = ({ title, description }: ITaskDetailModalProps) => {
-  const [currentStatus] = useState('done')
-
-  const getValue = () => {
-    return currentStatus ? mockOptions.find(s => s.value === currentStatus) : ''
-  }
-
+const TaskDetailModal = ({ status, title, description }: ITaskDetailModalProps) => {
   return (
     <ModalWrapper title={title}>
       <TaskDetailWrapper>
@@ -53,8 +45,8 @@ const TaskDetailModal = ({ title, description }: ITaskDetailModalProps) => {
         <Status>
           Статус
           <Select
-            value={getValue()}
             options={mockOptions}
+            defaultValue={{ value: 'done', label: 'Завершено' }} // здесь будет статус
           />
         </Status>
       </TaskDetailWrapper>
