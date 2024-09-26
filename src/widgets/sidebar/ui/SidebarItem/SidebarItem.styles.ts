@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 
 import { colors } from '@vars/colors'
-import Icon from '@assets/img/board-icon.svg?react'
+import Icon from '@assets/icons/board-icon.svg?react'
 
 export const SidebarItemContainer = styled.li`
   color: ${colors.mediumGrey};

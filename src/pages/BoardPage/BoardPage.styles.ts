@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import styled from 'styled-components'
 
 import { colors } from '@/vars/colors'
-import eye from '@assets/img/eye.svg'
+import eye from '@assets/icons/eye.svg'
 
 export const Container = styled.div`
   position: relative;

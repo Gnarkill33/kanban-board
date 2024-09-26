@@ -2,8 +2,8 @@ import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 
 import { colors } from '@vars/colors'
-import eyeHideIcon from '@assets/img/eye-hide-icon.svg'
-import Icon from '@assets/img/board-icon.svg?react'
+import eyeHideIcon from '@assets/icons/eye-hide-icon.svg'
+import Icon from '@assets/icons/board-icon.svg?react'
 
 export const SidebarContainer = styled.div`
   display: flex;
@@ -37,7 +37,7 @@ export const QuantityBoards = styled.p`
   color: ${colors.mediumGrey};
 `
 
-export const HideSidebarButton = styled.button.attrs(() => ({ type: 'button' }))`
+export const HideSidebarButton = styled.button.attrs({ type: 'button' })`
   width: 138px;
   height: 36px;
   padding: 8px;

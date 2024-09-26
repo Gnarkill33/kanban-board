@@ -1,5 +1,7 @@
 import { createGlobalStyle } from 'styled-components'
 
+import { colors } from '@vars/colors'
+
 export const GlobalStyle = createGlobalStyle`
   *,
   *::before,
@@ -16,6 +18,7 @@ export const GlobalStyle = createGlobalStyle`
     font-family: "Plus Jakarta Sans", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color: ${colors.black};
   }
 
   code {
@@ -40,5 +43,11 @@ export const GlobalStyle = createGlobalStyle`
 
   button {
     border: none;
+  }
+
+  input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
   }
 `
