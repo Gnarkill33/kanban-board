@@ -1,14 +1,19 @@
-import { FunctionComponent } from 'react'
+import { FunctionComponent, ReactElement } from 'react'
 
-import { ModalProps } from './ModalWrapper.types'
 import { Overlay, Container, Title } from './ModalWrapper.styles'
 
-export const ModalWrapper: FunctionComponent<ModalProps> = props => {
+interface ModalWrapperProps extends React.PropsWithChildren {
+  title: string
+  children: ReactElement
+  closeModal?: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+}
+
+export const ModalWrapper: FunctionComponent<ModalWrapperProps> = ({ closeModal, title, children }) => {
   return (
-    <Overlay>
+    <Overlay onClick={closeModal}>
       <Container>
-        <Title>{props.title}</Title>
-        {props.children}
+        <Title>{title}</Title>
+        {children}
       </Container>
     </Overlay>
   )

@@ -1,5 +1,7 @@
 import { Logo } from '@components'
 import { useGetBoardsQuery } from '@features/boards/api/boardsApiSlice'
+import { AddBoardModal } from '@features/boards/AddBoardModal/AddBoardModal'
+import { useModal } from '@/hooks/useModal'
 
 import {
   SidebarContainer,
@@ -18,7 +20,9 @@ interface ISidebarProps {
 }
 
 export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
-  const { data, isLoading, isSuccess } = useGetBoardsQuery()
+  const { data, isLoading, isSuccess, refetch } = useGetBoardsQuery()
+
+  const { modalIsOpen, openModal, closeModal } = useModal({ onClose: refetch })
 
   if (isLoading) {
     return (
@@ -30,34 +34,37 @@ export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
 
   if (isSuccess) {
     return (
-      <SidebarContainer>
-        <LogoLink to='/'>
-          <Logo />
-        </LogoLink>
-        <QuantityBoards>ВСЕ ДОСКИ ({data.length})</QuantityBoards>
-        <nav>
-          <ul>
-            {data.map(board => (
-              <SidebarItem
-                key={board.id}
-                title={board.title}
-                id={board.id}
-              />
-            ))}
-          </ul>
-        </nav>
-        <NewBoardButton>
-          <IconBoard />
-          Создать новую доску
-        </NewBoardButton>
-        <ThemeToggler
-          marginTop='auto'
-          marginRight='auto'
-          marginBottom='22px'
-          marginLeft='auto'
-        />
-        <HideSidebarButton onClick={toggleVisibleSidebar} />
-      </SidebarContainer>
+      <>
+        {modalIsOpen && <AddBoardModal closeModal={closeModal} />}
+        <SidebarContainer>
+          <LogoLink to='/'>
+            <Logo />
+          </LogoLink>
+          <QuantityBoards>ВСЕ ДОСКИ ({data.length})</QuantityBoards>
+          <nav>
+            <ul>
+              {data.map(board => (
+                <SidebarItem
+                  id={board.id}
+                  key={board.id}
+                  title={board.title}
+                />
+              ))}
+            </ul>
+          </nav>
+          <NewBoardButton onClick={openModal}>
+            <IconBoard />
+            Создать новую доску
+          </NewBoardButton>
+          <ThemeToggler
+            marginTop='auto'
+            marginRight='auto'
+            marginBottom='22px'
+            marginLeft='auto'
+          />
+          <HideSidebarButton onClick={toggleVisibleSidebar} />
+        </SidebarContainer>
+      </>
     )
   }
 

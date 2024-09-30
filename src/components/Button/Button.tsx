@@ -6,14 +6,14 @@ export interface IButtonProps {
   isDisabled: boolean
   width?: string
   secondary?: boolean
-  onClick?: () => void
+  onClick?: (event: React.FormEvent) => void
 }
 
 export const Button = ({ width, title, isDisabled, type = 'submit', secondary = false, onClick }: IButtonProps) => {
   const buttonHandler = (event: React.FormEvent) => {
     if (onClick) {
       event.preventDefault()
-      onClick()
+      onClick(event)
     }
   }
   return (

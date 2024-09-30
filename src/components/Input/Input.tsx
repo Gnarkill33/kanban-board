@@ -1,3 +1,5 @@
+import { MouseEvent } from 'react'
+
 import { UseFormRegister } from 'react-hook-form'
 
 import { FormValues } from '@/models'
@@ -11,7 +13,7 @@ export interface IInputProps {
   type?: string
   placeholder: string
   withDeleteButton?: boolean
-  onDeleteClick?: (event: React.FormEvent, index?: number) => void
+  onDeleteClick?: (event: MouseEvent<HTMLButtonElement>, index?: number) => void
   index?: number
 }
 

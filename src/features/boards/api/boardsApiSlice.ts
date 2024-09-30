@@ -11,6 +11,9 @@ export const boardsApiSlice = createApi({
     getBoards: build.query<IBoardsApiResponse[], void>({
       query: () => ({ url: '' }),
     }),
+    createBoard: build.mutation({
+      query: newBoardData => ({ url: '/create-with-columns', method: 'POST', data: newBoardData }),
+    }),
     getBoardById: build.mutation<IBoardsApiResponse, string>({
       query: id => ({ url: `${id}` }),
     }),
@@ -20,4 +23,4 @@ export const boardsApiSlice = createApi({
   }),
 })
 
-export const { useGetBoardsQuery, useGetBoardByIdMutation, useUpdateBoardMutation } = boardsApiSlice
+export const { useGetBoardsQuery, useCreateBoardMutation, useGetBoardByIdMutation, useUpdateBoardMutation } = boardsApiSlice
