@@ -1,7 +1,9 @@
 import { Button } from '@/components'
 
-import { EmptyBoardContainer, ContentWrapper, Title } from './EmptyContent.styles'
+import { ContentWrapper, Title } from './EmptyContent.styles'
 import { EmptyBoards, EmptyContentType } from './EmptyContent.types'
+
+import { BoardContainer } from '../BoardContainer/BoardContainer'
 
 interface IEmptyContentProps {
   type: EmptyContentType
@@ -9,7 +11,7 @@ interface IEmptyContentProps {
 
 const EmptyContent = ({ type }: IEmptyContentProps) => {
   return (
-    <EmptyBoardContainer>
+    <BoardContainer isCenterPosition>
       <ContentWrapper>
         <Title>{EmptyBoards[type].boardTitle}</Title>
         <Button
@@ -19,7 +21,7 @@ const EmptyContent = ({ type }: IEmptyContentProps) => {
           isDisabled={false}
         />
       </ContentWrapper>
-    </EmptyBoardContainer>
+    </BoardContainer>
   )
 }
 

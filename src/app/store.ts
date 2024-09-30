@@ -5,8 +5,9 @@ import { setupListeners } from '@reduxjs/toolkit/query'
 import { boardsApiSlice } from '@features/boards/api/boardsApiSlice'
 import { authUserApiSlice } from '@features/user/userApiSlice'
 import userReducer from '@features/user/userSlice'
+import appReducer from '@app/appSlice'
 
-const rootReducer = combineSlices(boardsApiSlice, authUserApiSlice, { user: userReducer })
+const rootReducer = combineSlices(boardsApiSlice, authUserApiSlice, { user: userReducer, app: appReducer })
 
 export type RootState = ReturnType<typeof rootReducer>
 

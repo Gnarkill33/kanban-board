@@ -1,33 +1,53 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
-import { Outlet } from 'react-router-dom'
+import { Outlet, useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 
 import { Sidebar } from '@/widgets/sidebar/ui'
 import EmptyContent from '@/features/boards/components/EmptyBoard/EmptyContent'
-import Column from '@/features/boards/Column/Column'
+import { useGetBoardsQuery } from '@/features/boards/api/boardsApiSlice'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { toggleSidebar } from '@/app/appSlice'
 
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
 
 export const BoardPage = () => {
-  const [isVisibleSidebar, setIsVisibleSidebar] = useState(false)
+  const { data, isLoading } = useGetBoardsQuery()
+  const firstRenderRef = useRef(true)
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const { app } = useAppSelector(state => state.app)
 
   useEffect(() => {
     const isSidebarOpened = localStorage.getItem('isSidebarOpened')
     if (isSidebarOpened) {
-      setIsVisibleSidebar(JSON.parse(isSidebarOpened))
+      dispatch(toggleSidebar(isSidebarOpened === 'true' ? true : false))
     }
   }, [])
 
+  useEffect(() => {
+    if (firstRenderRef.current && data?.length) {
+      navigate(`/boards/${data[0].id}`)
+      firstRenderRef.current = false
+    }
+  }, [data, navigate])
+
   const toggleVisibleSidebar = () => {
-    setIsVisibleSidebar(!isVisibleSidebar)
-    localStorage.setItem('isSidebarOpened', JSON.stringify(!isVisibleSidebar))
+    dispatch(toggleSidebar(!app.isVisibleSidebar))
+    localStorage.setItem('isSidebarOpened', JSON.stringify(!app.isVisibleSidebar))
   }
 
+  if (isLoading) {
+    return (
+      <div>
+        <h1 style={{ textAlign: 'center' }}>Loading...</h1>
+      </div>
+    )
+  }
   return (
     <Container className='main'>
       <AnimatePresence>
-        {isVisibleSidebar && (
+        {app.isVisibleSidebar && (
           <ContainerMotion
             initial={{ x: -300, opacity: 0, height: '100vh' }}
             animate={{ x: 0, opacity: 1 }}
@@ -38,7 +58,7 @@ export const BoardPage = () => {
           </ContainerMotion>
         )}
       </AnimatePresence>
-      {!isVisibleSidebar && (
+      {!app.isVisibleSidebar && (
         <AnimatePresence>
           <Button
             initial={{ x: 0, opacity: 0 }}
@@ -49,9 +69,8 @@ export const BoardPage = () => {
           ></Button>
         </AnimatePresence>
       )}
-      <EmptyContent type='emptyProject' />
-      <Column title='БЭКЛОГ' />
       <Outlet />
+      {!data?.length && <EmptyContent type='emptyProject' />}
     </Container>
   )
 }

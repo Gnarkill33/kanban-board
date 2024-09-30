@@ -2,10 +2,9 @@ import { useFieldArray, useForm } from 'react-hook-form'
 
 import { useUpdateBoardMutation } from '@features/boards/api/boardsApiSlice'
 import { Button, Input, ModalWrapper } from '@/components'
-import { IBoardUpdateApiResponse } from '@features/boards/model/boardsApiSlice.types'
+import { IBoardsApiResponse } from '@features/boards/model/boardsApiSlice.types'
 
 import { ColumnContainer, Form } from './EditBoardModal.styles'
-
 
 export const EditBoardModal = () => {
   const dataBoard = {
@@ -31,7 +30,7 @@ export const EditBoardModal = () => {
     ],
   }
 
-  const { control, register, handleSubmit } = useForm<IBoardUpdateApiResponse>({
+  const { control, register, handleSubmit } = useForm<IBoardsApiResponse>({
     defaultValues: {
       id: dataBoard.id,
       title: dataBoard.title,
@@ -64,7 +63,7 @@ export const EditBoardModal = () => {
     return remove(indexDelete)
   }
 
-  const onSubmit = async (updateBoardData: IBoardUpdateApiResponse) => {
+  const onSubmit = async (updateBoardData: IBoardsApiResponse) => {
     await updateBoard(updateBoardData)
   }
 

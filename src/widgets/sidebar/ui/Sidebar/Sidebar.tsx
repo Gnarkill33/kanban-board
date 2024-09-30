@@ -41,6 +41,7 @@ export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
               <SidebarItem
                 key={board.id}
                 title={board.title}
+                id={board.id}
               />
             ))}
           </ul>

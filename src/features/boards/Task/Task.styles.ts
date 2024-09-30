@@ -11,6 +11,7 @@ export const TaskWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  background-color: ${colors.white};
 `
 
 export const Title = styled.div`

@@ -1,10 +1,3 @@
-export interface IBoardsApiResponse {
-  id: string
-  title: string
-  description: string
-  userId: string
-}
-
 export interface ITask {
   id: string
   title: string
@@ -33,7 +26,7 @@ export interface IBoardShares {
   userId: string
 }
 
-export interface IBoardUpdateApiResponse {
+export interface IBoardsApiResponse {
   id: string
   title: string
   description: string
