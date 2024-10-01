@@ -22,7 +22,7 @@ export const InputContainer = styled.input`
   font-size: 13px;
   line-height: 23px;
   border-radius: 4px;
-  border: 1px solid rgb(173, 171, 169);
+  border: 1px solid ${colors.verylightGrey};
 `
 
 export const DeleteButton = styled.button`

@@ -83,6 +83,7 @@ export const AddBoardModal = ({ closeModal }: AddBoardProps) => {
             title='+ Добавить новую колонку'
             isDisabled={false}
             secondary
+            marginBottom='24'
             onClick={addNewColumnHandler}
           />
           <Button

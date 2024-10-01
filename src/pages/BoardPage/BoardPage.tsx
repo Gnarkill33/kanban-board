@@ -23,6 +23,7 @@ export const BoardPage = () => {
     if (isSidebarOpened) {
       dispatch(toggleSidebar(isSidebarOpened === 'true' ? true : false))
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {

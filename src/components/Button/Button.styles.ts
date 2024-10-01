@@ -6,6 +6,7 @@ export const ButtonContainer = styled.button<{
   disabled?: boolean
   width?: string
   $secondary: boolean
+  marginBottom?: string 
 }>`
   padding: 14px;
   background-color: ${props => (props.$secondary ? colors.secondaryPurpleLight : colors.mainPurple)};
@@ -14,7 +15,7 @@ export const ButtonContainer = styled.button<{
   cursor: pointer;
   opacity: ${props => (props.disabled ? 0.3 : 1)};
   width: ${props => props.width}px;
-  margin-bottom: ${props => props.$secondary && '24px'};
+  margin-bottom: ${props => props.marginBottom}px;
 
   &:hover {
     opacity: 0.7;
