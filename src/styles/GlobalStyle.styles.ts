@@ -42,6 +42,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   button {
+    font-family: inherit;
     border: none;
   }
 

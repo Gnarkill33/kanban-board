@@ -8,6 +8,19 @@ export const ColumnContainer = styled.div`
   margin: 24px 0 20px 0;
 `
 
+export const Title = styled.span`
+  position: relative;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: ${colors.mediumGrey};
+
+  &::after {
+    content: '*';
+    margin-left: 3px;
+    color: ${colors.red};
+  }
+`
+
 export const AddColumnButton = styled.button`
   margin: 0 0 24px 0;
   padding: 14px;

@@ -52,7 +52,6 @@ export const HideSidebarButton = styled.button.attrs({ type: 'button' })`
 
 export const NewBoardButton = styled.button`
   padding: 14px 15px 14px 32px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   line-height: 19px;
   text-align: start;

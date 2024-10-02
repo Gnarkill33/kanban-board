@@ -4,12 +4,14 @@ import { UseFormRegister } from 'react-hook-form'
 
 import { FormValues } from '@/models'
 
-import { LabelContainer, InputContainer, DeleteButton, InputWrapper } from './Input.styles'
+import { LabelContainer, Title, InputContainer, DeleteButton, InputWrapper, ValidationWrapper } from './Input.styles'
 
 export interface IInputProps {
   name: string
-  title: string
+  title?: string
   register: UseFormRegister<FormValues>
+  isRequired?: boolean
+  isValid?: boolean
   type?: string
   placeholder: string
   withDeleteButton?: boolean
@@ -21,6 +23,8 @@ export const Input = ({
   name,
   title,
   register,
+  isRequired = false,
+  isValid = true,
   type = 'text',
   placeholder,
   withDeleteButton,
@@ -28,18 +32,18 @@ export const Input = ({
   index,
 }: IInputProps) => {
   return (
-    <LabelContainer id={`${name}`}>
-      {title}
+    <LabelContainer>
+      {title && <Title required={isRequired}>{title}</Title>}
       <InputWrapper>
-        <InputContainer
-          placeholder={placeholder}
-          type={type}
-          //@ts-ignore
-          {...register(`${name}`)}
-        />
-        {withDeleteButton && (
-          <DeleteButton onClick={event => onDeleteClick && onDeleteClick(event, index)}>&#10005;</DeleteButton>
-        )}
+        <ValidationWrapper $isValid={isValid}>
+          <InputContainer
+            placeholder={placeholder}
+            type={type}
+            //@ts-ignore
+            {...register(`${name}`, { required: isRequired })}
+          />
+        </ValidationWrapper>
+        {withDeleteButton && <DeleteButton onClick={event => onDeleteClick && onDeleteClick(event, index)} />}
       </InputWrapper>
     </LabelContainer>
   )

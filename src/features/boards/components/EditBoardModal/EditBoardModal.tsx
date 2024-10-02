@@ -4,7 +4,7 @@ import { useUpdateBoardMutation } from '@features/boards/api/boardsApiSlice'
 import { Button, Input, ModalWrapper } from '@/components'
 import { IBoardsApiResponse } from '@features/boards/model/boardsApiSlice.types'
 
-import { ColumnContainer, Form } from './EditBoardModal.styles'
+import { ColumnContainer, Form, Title } from './EditBoardModal.styles'
 
 export const EditBoardModal = () => {
   const dataBoard = {
@@ -30,7 +30,12 @@ export const EditBoardModal = () => {
     ],
   }
 
-  const { control, register, handleSubmit } = useForm<IBoardsApiResponse>({
+  const {
+    control,
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<IBoardsApiResponse>({
     defaultValues: {
       id: dataBoard.id,
       title: dataBoard.title,
@@ -74,11 +79,15 @@ export const EditBoardModal = () => {
           name='title'
           title='Название'
           type='text'
+          placeholder='Название доски'
           //@ts-ignore
           register={register}
+          isRequired
+          isValid={!errors['title']}
         />
 
         <ColumnContainer>
+          <Title>Колонки</Title>
           {fields.map((field, index) => {
             return (
               <Input
@@ -90,6 +99,8 @@ export const EditBoardModal = () => {
                 register={register}
                 index={index}
                 onDeleteClick={deleteColumnHandler}
+                isRequired
+                isValid={!errors?.columns?.[index]}
               />
             )
           })}
