@@ -10,6 +10,7 @@ export const SidebarItemContainer = styled.li`
 
 export const SidebarLink = styled(Link)`
   display: block;
+  position: relative;
   width: 276px;
   padding: 14px 15px 14px 32px;
   white-space: nowrap;
