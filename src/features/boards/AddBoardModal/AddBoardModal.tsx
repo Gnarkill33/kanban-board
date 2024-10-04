@@ -16,12 +16,15 @@ interface AddBoardProps {
 }
 
 export const AddBoardModal = ({ closeModal }: AddBoardProps) => {
-  const { control, register, handleSubmit } = useForm<FormValues>({
-    defaultValues: {
-      boardName: '',
-      columns: [{ title: 'Бэклог' }, { title: 'В работе' }],
-    },
-  })
+  const { control,
+    register,
+    formState: { errors },
+    handleSubmit } = useForm<FormValues>({
+      defaultValues: {
+        boardName: '',
+        columns: [{ title: 'Бэклог' }, { title: 'В работе' }],
+      },
+    })
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -60,7 +63,8 @@ export const AddBoardModal = ({ closeModal }: AddBoardProps) => {
           placeholder='Название доски'
           // @ts-ignore
           register={register}
-          required
+          isRequired
+          isValid={!errors['boardName']}
         />
         <ColumnContainer>
           {fields.map((field, index) => {
