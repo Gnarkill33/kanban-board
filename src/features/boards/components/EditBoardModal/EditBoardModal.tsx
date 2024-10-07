@@ -6,51 +6,18 @@ import { IBoardsApiResponse } from '@features/boards/model/boardsApiSlice.types'
 
 import { ColumnContainer, Form, Title } from './EditBoardModal.styles'
 
-export const EditBoardModal = () => {
-  const dataBoard = {
-    id: '66dff2fcd03064c7066dba1e',
-    title: 'Updated Board Title',
-    description: 'Updated description for the board',
-    userId: '66d801e783ba6b9add83b7f3',
-    columns: [
-      {
-        id: '66ec3252a432b3d148bd2dac',
-        title: 'test Timur',
-        description: 'Updated Column 2 description',
-        boardId: '66dff2fcd03064c7066dba1e',
-        tasks: [],
-      },
-      {
-        id: '66ec3588994f06151db4ba62',
-        title: 'New Column from new request',
-        description: 'Description for new column 2',
-        boardId: '66dff2fcd03064c7066dba1e',
-        tasks: [],
-      },
-    ],
-  }
+interface IEditBoardModalProps {
+  boardData: IBoardsApiResponse
+}
 
+export const EditBoardModal = ({ boardData }: IEditBoardModalProps) => {
   const {
     control,
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<IBoardsApiResponse>({
-    defaultValues: {
-      id: dataBoard.id,
-      title: dataBoard.title,
-      description: dataBoard.description,
-      userId: dataBoard.userId,
-      columns: [
-        ...dataBoard.columns.map(column => ({
-          id: column.id,
-          title: column.title,
-          description: column.description,
-          boardId: column.boardId,
-          tasks: column.tasks,
-        })),
-      ],
-    },
+    defaultValues: boardData,
   })
 
   const { fields, append, remove } = useFieldArray({
@@ -73,7 +40,7 @@ export const EditBoardModal = () => {
   }
 
   return (
-    <ModalWrapper title={`Редактировать доску ${dataBoard.title}`}>
+    <ModalWrapper title={`Редактировать доску ${boardData?.title}`}>
       <Form onSubmit={handleSubmit(onSubmit)}>
         <Input
           name='title'

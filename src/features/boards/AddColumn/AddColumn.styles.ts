@@ -4,15 +4,17 @@ import { colors } from '@vars/colors'
 
 export const AddColumnWrapper = styled.div`
   width: 280px;
-  height: 100%;
   display: flex;
+  margin-top: 66px;
   justify-content: center;
+  border-radius: 6px;
   align-items: center;
+  background-color: ${colors.silverLight};
 `
 
 export const AddButtonContainer = styled.div`
- display: flex;
- align-items: center;
- gap: 24px;
- color: ${colors.darkGrey};
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: ${colors.darkGrey};
 `

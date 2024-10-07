@@ -8,10 +8,11 @@ import { Header } from '@/components'
 import EmptyContent from '../EmptyBoard/EmptyContent'
 import { BoardContainer } from '../BoardContainer/BoardContainer'
 import Column from '../../Column/Column'
+import { AddColumn } from '../../AddColumn/AddColumn'
 
 export const Board = () => {
   const { id } = useParams()
-  const [getBoard, { data: dataBoard, isLoading }] = useGetBoardByIdMutation()
+  const [getBoard, { data: boardData, isLoading }] = useGetBoardByIdMutation()
 
   useEffect(() => {
     id && getBoard(id)
@@ -27,17 +28,18 @@ export const Board = () => {
 
   return (
     <>
-      <Header />
-      {dataBoard?.columns && dataBoard.columns.length > 0 ? (
+      {boardData && <Header boardData={boardData} />}
+      {boardData?.columns && boardData.columns.length > 0 ? (
         <>
           <BoardContainer>
-            {dataBoard.columns.map(column => (
+            {boardData.columns.map(column => (
               <Column
                 key={column.id}
                 title={column.title}
                 tasks={column.tasks}
               ></Column>
             ))}
+            <AddColumn />
           </BoardContainer>
         </>
       ) : (

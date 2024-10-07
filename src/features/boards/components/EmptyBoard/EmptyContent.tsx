@@ -11,7 +11,10 @@ interface IEmptyContentProps {
 
 const EmptyContent = ({ type }: IEmptyContentProps) => {
   return (
-    <BoardContainer isCenterPosition>
+    <BoardContainer
+      isCenterPosition
+      type={type}
+    >
       <ContentWrapper>
         <Title>{EmptyBoards[type].boardTitle}</Title>
         <Button

@@ -8,7 +8,6 @@ import EmptyContent from '@/features/boards/components/EmptyBoard/EmptyContent'
 import { useGetBoardsQuery } from '@/features/boards/api/boardsApiSlice'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { toggleSidebar } from '@/app/appSlice'
-import { EditBoardModal } from '@features/boards/components/EditBoardModal/EditBoardModal'
 
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
 
@@ -71,7 +70,7 @@ export const BoardPage = () => {
           ></Button>
         </AnimatePresence>
       )}
-      <EditBoardModal />
+
       <Outlet />
       {!data?.length && <EmptyContent type='emptyProject' />}
     </Container>

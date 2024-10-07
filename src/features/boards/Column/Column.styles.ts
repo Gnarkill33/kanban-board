@@ -3,8 +3,8 @@ import styled from 'styled-components'
 import { colors } from '@vars/colors'
 
 export const ColumnWrapper = styled.div`
-  padding: 23px 16px;
-  width: 300px;
+  padding-top: 23px;
+  width: 280px;
   display: flex;
   flex-direction: column;
   gap: 25px;

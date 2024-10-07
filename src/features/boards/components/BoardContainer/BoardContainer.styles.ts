@@ -2,14 +2,24 @@ import styled, { css } from 'styled-components'
 
 import { colors } from '@vars/colors'
 
-export const Container = styled.section<{ $isCenterPosition?: boolean; $isSidebarOpened: boolean }>`
+import { EmptyContentType } from '../EmptyBoard/EmptyContent.types'
+
+export const Container = styled.section<{
+  $isCenterPosition?: boolean
+  $isSidebarOpened: boolean
+  type?: EmptyContentType
+}>`
   background-color: ${colors.lightGrey};
   width: 100%;
-  padding-left: ${props => props.$isSidebarOpened && '300px'};
-  transition: padding-left 0.7s ease-out;
-  height: calc(100vh - 96px);
+  height: ${props => (props.type === 'emptyProject' ? '100vh' : 'calc(100vh - 96px)')};
   display: flex;
+  gap: 24px;
   overflow-x: auto;
+  padding-left: ${props => (props.$isSidebarOpened ? '324px' : '24px')};
+  padding-right: 24px;
+  padding-bottom: 50px;
+  transition: padding-left 0.7s ease-out;
+
   ${props =>
     props.$isCenterPosition &&
     css`
