@@ -36,8 +36,8 @@ export const LoginForm = ({ isLoading, sendAuth }: ILoginFormProps) => {
         />
         <Button
           title='Войти'
-          type='submit'
           isDisabled={isLoading}
+          size="L"
         />
       </Wrapper>
     </form>

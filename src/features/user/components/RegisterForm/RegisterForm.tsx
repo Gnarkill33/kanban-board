@@ -44,8 +44,8 @@ export const RegisterForm = ({ isLoading, sendAuth }: IRegisterFormProps) => {
         />
         <Button
           title='Регистрация'
-          type='submit'
           isDisabled={isLoading}
+          size="L"
         />
       </Wrapper>
     </form>

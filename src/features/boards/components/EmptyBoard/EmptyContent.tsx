@@ -22,6 +22,7 @@ const EmptyContent = ({ type }: IEmptyContentProps) => {
           title={EmptyBoards[type].buttonTitle}
           type='button'
           isDisabled={false}
+          size='L'
         />
       </ContentWrapper>
     </BoardContainer>
