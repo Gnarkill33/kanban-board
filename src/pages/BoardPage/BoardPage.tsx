@@ -3,10 +3,10 @@ import { useEffect, useRef } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 
-import { Sidebar } from '@/widgets/sidebar/ui'
-import EmptyContent from '@/features/boards/components/EmptyBoard/EmptyContent'
 import { useGetBoardsQuery } from '@/features/boards/api/boardsApiSlice'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { Sidebar } from '@/widgets/sidebar/ui'
+import EmptyContent from '@/features/boards/components/EmptyBoard/EmptyContent'
 import { toggleSidebar } from '@/app/appSlice'
 
 import { Button, Container, ContainerMotion } from './BoardPage.styles'
@@ -70,7 +70,6 @@ export const BoardPage = () => {
           />
         </AnimatePresence>
       )}
-
       <Outlet />
       {!data?.length && <EmptyContent type='emptyProject' />}
     </Container>

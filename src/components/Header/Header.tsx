@@ -1,15 +1,14 @@
 import DotsIcon from '@assets/icons/dots.svg?react'
-import { IBoardsApiResponse } from '@/features/boards/model/boardsApiSlice.types'
+import { useModal } from '@/hooks/useModal'
 
 import { Wrapper, ButtonContainer, TitleButtonContainer } from './Header.styles'
 
 import { Button } from '../Button/Button'
+import BoardPopup from '../BoardPopup/BoardPopup'
 
-interface IHeaderProps {
-  boardData: IBoardsApiResponse
-}
+export const Header = () => {
+  const { modalIsOpen, openModal, closeModal } = useModal({})
 
-export const Header = ({ boardData }: IHeaderProps) => {
   return (
     <Wrapper>
       <div style={{ width: '300px' }}>{/* картинка */}</div>
@@ -21,7 +20,10 @@ export const Header = ({ boardData }: IHeaderProps) => {
             type='submit'
             isDisabled={false}
           />
-          <DotsIcon />
+          <div style={{ position: 'relative' }}>
+            <DotsIcon onClick={modalIsOpen ? closeModal : openModal} />
+            {modalIsOpen && <BoardPopup onClose={closeModal} />}
+          </div>
         </ButtonContainer>
       </TitleButtonContainer>
     </Wrapper>

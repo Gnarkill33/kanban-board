@@ -19,6 +19,7 @@ export const ButtonContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 28px;
+  cursor: pointer;
 `
 
 export default Headers
