@@ -5,8 +5,8 @@ import { colors } from '@vars/colors'
 import { EmptyContentType } from '../EmptyBoard/EmptyContent.types'
 
 export const Container = styled.section<{
-  $isCenterPosition?: boolean
   $isSidebarOpened: boolean
+  $isCenterPosition?: boolean
   type?: EmptyContentType
 }>`
   background-color: ${colors.lightGrey};

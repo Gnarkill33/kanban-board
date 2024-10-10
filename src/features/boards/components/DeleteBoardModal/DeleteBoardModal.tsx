@@ -32,14 +32,14 @@ const DeleteBoardModal = ({ id, name }: IDeleteBoardModalProps) => {
             secondary
             isDisabled={false}
             size='S'
-          ></Button>
+          />
           <Button
             title='Удалить'
             destructive
             isDisabled={false}
             size='S'
             onClick={() => handleDeleteBoard(id)}
-          ></Button>
+          />
         </ButtonContainer>
       </DeleteBoardContainer>
     </ModalWrapper>

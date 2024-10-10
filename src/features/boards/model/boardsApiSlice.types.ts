@@ -15,9 +15,9 @@ export interface ISubtask {
 }
 
 export interface IColumn {
-  id?: string
   title: string
   description: string
+  id?: string
   boardId?: string
   tasks?: ITask[]
 }

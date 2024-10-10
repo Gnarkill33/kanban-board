@@ -3,12 +3,12 @@ import styled, { css } from 'styled-components'
 import { colors } from '@vars/colors'
 
 export const ButtonContainer = styled.button<{
-  disabled?: boolean
-  width?: string
+  $size: 'S' | 'L'
   $secondary: boolean
   $destructive: boolean
-  $size: 'S' | 'L'
   marginBottom?: string
+  width?: string
+  disabled?: boolean
 }>`
   padding: 14px;
   background-color: ${colors.mainPurple};

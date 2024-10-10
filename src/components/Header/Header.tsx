@@ -1,5 +1,4 @@
 import DotsIcon from '@assets/icons/dots.svg?react'
-import { EditBoardModal } from '@/features/boards/components/EditBoardModal/EditBoardModal'
 import { IBoardsApiResponse } from '@/features/boards/model/boardsApiSlice.types'
 
 import { Wrapper, ButtonContainer, TitleButtonContainer } from './Header.styles'
@@ -25,7 +24,6 @@ export const Header = ({ boardData }: IHeaderProps) => {
           <DotsIcon />
         </ButtonContainer>
       </TitleButtonContainer>
-      {/* <EditBoardModal boardData={boardData} /> */}
     </Wrapper>
   )
 }

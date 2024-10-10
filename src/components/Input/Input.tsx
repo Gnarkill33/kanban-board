@@ -8,12 +8,12 @@ import { LabelContainer, Title, InputContainer, DeleteButton, InputWrapper, Vali
 
 export interface IInputProps {
   name: string
-  title?: string
   register: UseFormRegister<FormValues>
+  placeholder: string
+  title?: string
   isRequired?: boolean
   isValid?: boolean
   type?: string
-  placeholder: string
   withDeleteButton?: boolean
   onDeleteClick?: (event: MouseEvent<HTMLButtonElement>, index?: number) => void
   index?: number

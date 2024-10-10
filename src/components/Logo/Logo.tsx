@@ -5,8 +5,8 @@ export const Logo = () => {
     <img
       src={imgLogo}
       alt='логотип'
-      width={152}
-      height={25}
+      width='152'
+      height='25'
     />
   )
 }

@@ -13,7 +13,20 @@
   "root": true,
   "ignorePatterns": ["dist"],
   "rules": {
+    "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "error",
     "custom-rules/props-name-interface": "error",
+    "custom-rules/interface-props-unique": "error",
+    "custom-rules/props-rules": "error",
+    "react/self-closing-comp": ["error", { "component": true, "html": true }],
+    "@typescript-eslint/member-ordering": [
+      "error",
+      {
+        "default": {
+          "optionalityOrder": "required-first"
+        }
+      }
+    ],
     "@typescript-eslint/no-restricted-imports": [
       2,
       {

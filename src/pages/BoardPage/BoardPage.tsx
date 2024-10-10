@@ -67,7 +67,7 @@ export const BoardPage = () => {
             exit={{ x: -54, opacity: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             onClick={toggleVisibleSidebar}
-          ></Button>
+          />
         </AnimatePresence>
       )}
 

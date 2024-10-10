@@ -37,7 +37,7 @@ export const Board = () => {
                 key={column.id}
                 title={column.title}
                 tasks={column.tasks}
-              ></Column>
+              />
             ))}
             <AddColumn />
           </BoardContainer>

@@ -2,13 +2,13 @@ import { ButtonContainer } from './Button.styles'
 
 export interface IButtonProps {
   title: string
-  type?: 'button' | 'submit' | 'reset'
   isDisabled: boolean
   width?: string
   secondary?: boolean
   destructive?: boolean
   size?: 'S' | 'L'
   marginBottom?: string
+  type?: 'button' | 'submit' | 'reset'
   onClick?: (event: React.FormEvent) => void
 }
 
