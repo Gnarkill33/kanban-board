@@ -4,10 +4,15 @@ import { setupListeners } from '@reduxjs/toolkit/query'
 
 import { boardsApiSlice } from '@features/boards/api/boardsApiSlice'
 import { authUserApiSlice } from '@features/user/userApiSlice'
+import { taskApiSlice } from '@features/boards/api/taskApiSlice'
+import { subtaskApiSlice } from '@/features/boards/api/subtaskApiSlice'
 import userReducer from '@features/user/userSlice'
 import appReducer from '@app/appSlice'
 
-const rootReducer = combineSlices(boardsApiSlice, authUserApiSlice, { user: userReducer, app: appReducer })
+const rootReducer = combineSlices(boardsApiSlice, taskApiSlice, subtaskApiSlice, authUserApiSlice, {
+  user: userReducer,
+  app: appReducer,
+})
 
 export type RootState = ReturnType<typeof rootReducer>
 
@@ -15,7 +20,12 @@ export const makeStore = (preloadedState?: Partial<RootState>) => {
   const store = configureStore({
     reducer: rootReducer,
     middleware: getDefaultMiddleware => {
-      return getDefaultMiddleware().concat([boardsApiSlice.middleware, authUserApiSlice.middleware])
+      return getDefaultMiddleware().concat([
+        boardsApiSlice.middleware,
+        taskApiSlice.middleware,
+        subtaskApiSlice.middleware,
+        authUserApiSlice.middleware,
+      ])
     },
     preloadedState,
   })

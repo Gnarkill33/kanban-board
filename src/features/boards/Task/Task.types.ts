@@ -1,9 +1,12 @@
+import { ISubtask } from '../model/boardsApiSlice.types'
+
 export interface ITask {
   id: string
   title: string
   description: string
   status: string
   columnId: string
+  subtasks: ISubtask[]
 }
 
 export interface TasksApiResponse {

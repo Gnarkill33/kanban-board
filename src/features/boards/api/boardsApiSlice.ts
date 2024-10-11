@@ -3,7 +3,6 @@ import { createApi } from '@reduxjs/toolkit/query/react'
 import { axiosBaseQuery } from '@app/axiosBaseQuery'
 import { IBoardsApiResponse } from '@features/boards/model/boardsApiSlice.types'
 
-
 export const boardsApiSlice = createApi({
   baseQuery: axiosBaseQuery({ endPointSuffix: `boards` }),
   reducerPath: 'boardsApi',
@@ -15,7 +14,7 @@ export const boardsApiSlice = createApi({
     createBoard: build.mutation({
       query: newBoardData => ({ url: '/create-with-columns', method: 'POST', data: newBoardData }),
     }),
-    getBoardById: build.mutation<IBoardsApiResponse, string>({
+    getBoardById: build.query<IBoardsApiResponse, string>({
       query: id => ({ url: `${id}` }),
     }),
     updateBoard: build.mutation<IBoardsApiResponse, IBoardsApiResponse>({
@@ -26,4 +25,11 @@ export const boardsApiSlice = createApi({
     }),
   }),
 })
-export const { useGetBoardsQuery, useCreateBoardMutation, useGetBoardByIdMutation, useUpdateBoardMutation, useDeleteBoardMutation } = boardsApiSlice
+
+export const {
+  useGetBoardsQuery,
+  useCreateBoardMutation,
+  useGetBoardByIdQuery,
+  useUpdateBoardMutation,
+  useDeleteBoardMutation,
+} = boardsApiSlice

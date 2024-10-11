@@ -1,14 +1,15 @@
 import { ColumnWrapper, ColumnTitle, Dot, TitleWrapper } from './Column.styles'
 
 import Task from '../Task/Task'
-import { ITask } from '../model/boardsApiSlice.types'
+import { IBoardsApiResponse, ITask } from '../model/boardsApiSlice.types'
 
 interface IColumnProps {
   title: string
+  boardData: IBoardsApiResponse
   tasks?: ITask[]
 }
 
-const Column = ({ title, tasks }: IColumnProps) => {
+const Column = ({ title, tasks, boardData }: IColumnProps) => {
   return (
     <ColumnWrapper>
       <TitleWrapper>
@@ -21,7 +22,8 @@ const Column = ({ title, tasks }: IColumnProps) => {
         tasks.map(task => (
           <Task
             key={task.id}
-            title={task.title}
+            task={task}
+            boardData={boardData}
           />
         ))}
     </ColumnWrapper>

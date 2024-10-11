@@ -1,56 +1,103 @@
-import Select from 'react-select'
+import { useState } from 'react'
+
+import Select, { SingleValue } from 'react-select'
 
 import { ModalWrapper } from '@/components/ModalWrapper/ModalWrapper'
+import { Checkbox } from '@/components/Checkbox/Checkbox'
+import { useUpdateTaskStatusMutation } from '@features/boards/api/taskApiSlice'
 
 import { ContainerSubtasks, Description, Status, Subtasks, TaskDetailWrapper } from './TaskDetailModal.styles'
 
 import { TotalSubtasks } from '../Task/Task.styles'
+import { IBoardsApiResponse, ISubtask, ITask } from '../model/boardsApiSlice.types'
 
 interface ITaskDetailModalProps {
-  title: string
-  description: string
-  status: string
+  task: ITask
+  boardData: IBoardsApiResponse
+  onClose: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void
 }
 
-const mockOptions = [
-  { value: 'done', label: 'Завершено' },
-  { value: 'inprogress', label: 'В работе' },
-  { value: 'backlog', label: 'Бэклог' },
-]
+type OptionType = {
+  value: string
+  label: string | null
+}
 
-const mockSubtasks = [
-  {
-    id: '1',
-    title: 'Research competitor pricing and business models',
-  },
-  {
-    id: '2',
-    title: 'Build UI for search',
-  },
-]
+const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) => {
+  const { status, description, title, subtasks, id } = task
+  const { columns } = boardData
 
-const TaskDetailModal = ({ status, title, description }: ITaskDetailModalProps) => {
+  const columnStatusValues = columns?.map(column => column.title) || []
+  const taskStatusOptions = columnStatusValues.map(value => ({ value: value, label: value }))
+
+  function getStatusByValue(taskStatusOptions: OptionType[], status: string) {
+    const taskStatusOption = taskStatusOptions.find((option: OptionType) => option.value === status)
+    return taskStatusOption ? taskStatusOption.label : null
+  }
+
+  const [subtasksState, setSubtasksState] = useState<ISubtask[]>(subtasks)
+
+  const [selectedStatus, setSelectedStatus] = useState<OptionType>({
+    value: status,
+    label: getStatusByValue(taskStatusOptions, status),
+  })
+
+  const [updateTaskData] = useUpdateTaskStatusMutation()
+
+  const updateSubtaskStatusHandler = async (updatedSubtasks: ISubtask[]) => {
+    await updateTaskData({ id, field: { subtasks: updatedSubtasks } })
+  }
+
+  const updateStatusHandler = async (selectedStatus: string, subtasksState: ISubtask[]) => {
+    await updateTaskData({ field: { status: selectedStatus, subtasks: subtasksState }, id })
+  }
+
   return (
-    <ModalWrapper title={title}>
+    <ModalWrapper
+      title={title}
+      closeModal={onClose}
+    >
       <TaskDetailWrapper>
         <Description>{description}</Description>
         <ContainerSubtasks>
-          <TotalSubtasks>2 из {mockSubtasks.length} подзадач </TotalSubtasks>
+          <TotalSubtasks>
+            {subtasksState.filter(subtask => subtask.isDone).length} из {subtasksState.length} подзадач{' '}
+          </TotalSubtasks>
           <Subtasks>
-            {mockSubtasks.map(subtask => (
-              <div key={subtask.id}>{subtask.title}</div>
+            {subtasksState.map(subtask => (
+              <Checkbox
+                key={subtask.id}
+                title={subtask.title}
+                isChecked={subtask.isDone}
+                onChange={() => {
+                  const updatedSubtasks = subtasksState.map(prevSubtask => {
+                    return {
+                      ...prevSubtask,
+                      isDone: prevSubtask.id === subtask.id ? !prevSubtask.isDone : prevSubtask.isDone,
+                    }
+                  })
+                  setSubtasksState(updatedSubtasks)
+                  updateSubtaskStatusHandler(updatedSubtasks)
+                }}
+              />
             ))}
           </Subtasks>
         </ContainerSubtasks>
         <Status>
           Статус
           <Select
-            options={mockOptions}
-            defaultValue={{ value: 'done', label: 'Завершено' }} // здесь будет статус
+            onChange={(newValue: SingleValue<OptionType>) => {
+              const newStatus = { value: newValue?.value ?? '', label: newValue?.label ?? '' }
+              setSelectedStatus(newStatus)
+              updateStatusHandler(newStatus.value, subtasksState)
+            }}
+            value={selectedStatus}
+            options={taskStatusOptions}
+            defaultValue={taskStatusOptions[0]}
           />
         </Status>
       </TaskDetailWrapper>
     </ModalWrapper>
   )
 }
+
 export default TaskDetailModal

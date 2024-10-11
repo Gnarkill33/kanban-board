@@ -1,8 +1,6 @@
-import { useEffect } from 'react'
-
 import { useParams } from 'react-router-dom'
 
-import { useGetBoardByIdMutation } from '@features/boards/api/boardsApiSlice'
+import { useGetBoardByIdQuery } from '@features/boards/api/boardsApiSlice'
 import { Header } from '@/components'
 
 import EmptyContent from '../EmptyBoard/EmptyContent'
@@ -12,11 +10,7 @@ import { AddColumn } from '../../AddColumn/AddColumn'
 
 export const Board = () => {
   const { id } = useParams()
-  const [getBoard, { data: boardData, isLoading }] = useGetBoardByIdMutation()
-
-  useEffect(() => {
-    id && getBoard(id)
-  }, [getBoard, id])
+  const { data: boardData, isLoading } = useGetBoardByIdQuery(id ?? '')
 
   if (isLoading) {
     return (
@@ -37,6 +31,7 @@ export const Board = () => {
                 key={column.id}
                 title={column.title}
                 tasks={column.tasks}
+                boardData={boardData}
               />
             ))}
             <AddColumn />

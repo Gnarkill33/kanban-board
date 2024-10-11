@@ -1,12 +1,38 @@
+import { useParams } from 'react-router-dom'
+
+import { useModal } from '@/hooks/useModal'
+import { useGetBoardByIdQuery } from '@features/boards/api/boardsApiSlice'
+
 import { TaskWrapper, Title, TotalSubtasks } from './Task.styles'
 
+import TaskDetailModal from '../TaskDetailModal/TaskDetailModal'
+import { IBoardsApiResponse, ITask } from '../model/boardsApiSlice.types'
 interface ITaskProps {
-  title: string
+  task: ITask
+  boardData: IBoardsApiResponse
 }
-const Task = ({ title }: ITaskProps) => (
-  <TaskWrapper>
-    <Title>{title}</Title>
-    <TotalSubtasks>2 из 2 подзадач</TotalSubtasks>
-  </TaskWrapper>
-)
+
+const Task = ({ task, boardData }: ITaskProps) => {
+  const { subtasks } = task
+  const { id } = useParams()
+  const { refetch } = useGetBoardByIdQuery(id ?? '')
+  const { modalIsOpen, openModal, closeModal } = useModal({ onClose: refetch })
+
+  return (
+    <TaskWrapper onClick={openModal}>
+      <Title>{task.title}</Title>
+      <TotalSubtasks>
+        {subtasks.filter(subtask => subtask.isDone).length} из {subtasks.length} подзадач
+      </TotalSubtasks>
+      {modalIsOpen && (
+        <TaskDetailModal
+          task={task}
+          boardData={boardData}
+          onClose={closeModal}
+        />
+      )}
+    </TaskWrapper>
+  )
+}
+
 export default Task
