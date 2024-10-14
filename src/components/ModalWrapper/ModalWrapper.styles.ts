@@ -23,8 +23,14 @@ export const Container = styled.div`
   border-radius: 6px;
   background-color: ${colors.white};
 `
+export const TitleWrapper = styled.div`
+  display: flex;
+  margin-bottom: 24px;
+  align-items: center;
+`
+
 export const Title = styled.h1`
-  margin: 0 0 24px 0;
+  flex-grow: 1;
   font-size: 18px;
   font-weight: 400;
   line-height: 23px;

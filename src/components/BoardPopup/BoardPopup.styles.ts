@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { colors } from '@vars/colors'
 
 interface StyledButtonProps {
-  buttonType: 'edit' | 'delete'
+  $buttonType: 'edit' | 'delete'
 }
 export const PopupContainer = styled.div`
   position: absolute;
@@ -27,5 +27,5 @@ export const ButtonContainer = styled.div`
 export const StyledButton = styled.div<StyledButtonProps>`
   height: 23px;
   cursor: pointer;
-  color: ${props => (props.buttonType === 'edit' ? colors.mediumGrey : colors.red)};
+  color: ${props => (props.$buttonType === 'edit' ? colors.mediumGrey : colors.red)};
 `

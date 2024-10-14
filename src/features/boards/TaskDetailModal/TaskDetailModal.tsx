@@ -1,12 +1,22 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import Select, { SingleValue } from 'react-select'
 
-import { ModalWrapper } from '@/components/ModalWrapper/ModalWrapper'
+import { useClickOutside } from '@/hooks/useClickOutside'
+import { useModal } from '@/hooks/useModal'
+import { ModalWrapper } from '@/components'
 import { Checkbox } from '@/components/Checkbox/Checkbox'
 import { useUpdateTaskStatusMutation } from '@features/boards/api/taskApiSlice'
 
-import { ContainerSubtasks, Description, Status, Subtasks, TaskDetailWrapper } from './TaskDetailModal.styles'
+import {
+  ContainerSubtasks,
+  Description,
+  Status,
+  Subtasks,
+  TaskDetailWrapper,
+  Popup,
+  ButtonInPopup,
+} from './TaskDetailModal.styles'
 
 import { TotalSubtasks } from '../Task/Task.styles'
 import { IBoardsApiResponse, ISubtask, ITask } from '../model/boardsApiSlice.types'
@@ -51,12 +61,27 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
     await updateTaskData({ field: { status: selectedStatus, subtasks: subtasksState }, id })
   }
 
+  const { modalIsOpen, openModal, closeModal } = useModal({ onClose() {} })
+
+  const popupRef = useRef<HTMLDivElement>(null)
+
+  useClickOutside(popupRef, closeModal)
+
   return (
     <ModalWrapper
       title={title}
       closeModal={onClose}
+      withDotsBtn
+      onDotsBtnClick={modalIsOpen ? closeModal : openModal}
     >
       <TaskDetailWrapper>
+        {modalIsOpen && (
+          <Popup ref={popupRef}>
+            <ButtonInPopup $isWarning={false}>Редактировать задачу</ButtonInPopup>
+            <ButtonInPopup $isWarning>Удалить задачу</ButtonInPopup>
+          </Popup>
+        )}
+
         <Description>{description}</Description>
         <ContainerSubtasks>
           <TotalSubtasks>

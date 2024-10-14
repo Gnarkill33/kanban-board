@@ -1,5 +1,5 @@
-import DotsIcon from '@assets/icons/dots.svg?react'
 import { useModal } from '@/hooks/useModal'
+import { DotsButton } from '@components'
 import { IBoardsApiResponse } from '@/features/boards/model/boardsApiSlice.types'
 
 import { Wrapper, ButtonContainer, TitleButtonContainer } from './Header.styles'
@@ -26,8 +26,7 @@ export const Header = ({ boardData }: IHeaderProps) => {
             isDisabled={false}
           />
           <div style={{ position: 'relative' }}>
-            {/* @ts-ignore */}
-            <DotsIcon onClick={modalIsOpen ? closeModal : openModal} />
+            <DotsButton onClick={modalIsOpen ? closeModal : openModal} />
             {modalIsOpen && <BoardPopup onClose={closeModal} />}
           </div>
         </ButtonContainer>

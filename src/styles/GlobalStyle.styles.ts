@@ -33,7 +33,11 @@ export const GlobalStyle = createGlobalStyle`
     padding: 0;
   }
 
-  p {
+h1,
+h2,
+h3,
+h4,
+p {
     margin: 0;
   }
 
@@ -43,6 +47,7 @@ export const GlobalStyle = createGlobalStyle`
 
   button {
     font-family: inherit;
+    background-color: transparent;
     border: none;
   }
 

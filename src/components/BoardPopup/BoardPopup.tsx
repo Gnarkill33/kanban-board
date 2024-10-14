@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
+
+import { useClickOutside } from '@/hooks/useClickOutside'
 
 import { PopupContainer, ButtonContainer, StyledButton } from './BoardPopup.styles'
 
@@ -8,30 +10,20 @@ interface BoardPopupProps {
 
 const BoardPopup: React.FC<BoardPopupProps> = ({ onClose }) => {
   const ref = useRef(null)
-  const handleClickOutside = event => {
-    if (ref.current && !ref.current.contains(event.target)) {
-      onClose()
-    }
-  }
 
-  useEffect(() => {
-    document.addEventListener('click', handleClickOutside, true)
-    return () => {
-      document.removeEventListener('click', handleClickOutside, true)
-    }
-  }, [])
+  useClickOutside(ref, onClose)
 
   return (
     <PopupContainer ref={ref}>
       <ButtonContainer>
         <StyledButton
-          buttonType='edit'
+          $buttonType='edit'
           onClick={onClose}
         >
           Редактировать доску
         </StyledButton>
         <StyledButton
-          buttonType='delete'
+          $buttonType='delete'
           onClick={onClose}
         >
           Удалить доску
