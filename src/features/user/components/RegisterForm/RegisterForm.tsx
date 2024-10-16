@@ -1,8 +1,9 @@
 import { useForm } from 'react-hook-form'
 
 import { Button, Input } from '@components'
-import { FormValues } from '@models'
 import { Wrapper } from '@features/user/components'
+
+import { FormValues } from '../../User.types'
 
 interface IRegisterFormProps {
   isLoading: boolean
@@ -45,7 +46,7 @@ export const RegisterForm = ({ isLoading, sendAuth }: IRegisterFormProps) => {
         <Button
           title='Регистрация'
           isDisabled={isLoading}
-          size="L"
+          size='L'
         />
       </Wrapper>
     </form>

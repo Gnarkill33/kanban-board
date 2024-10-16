@@ -13,3 +13,9 @@ export interface UserApiResponse {
   user: IUser
   access_token: string
 }
+
+export interface FormValues {
+  username: string
+  password: string
+  email: string
+}

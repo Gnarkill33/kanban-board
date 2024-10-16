@@ -1,12 +1,12 @@
 import { useParams } from 'react-router-dom'
 
 import { useGetBoardByIdQuery } from '@features/boards/api/boardsApiSlice'
-import { Header } from '@/components'
 
+import { Header } from '../Header/Header'
 import EmptyContent from '../EmptyBoard/EmptyContent'
 import { BoardContainer } from '../BoardContainer/BoardContainer'
-import Column from '../../Column/Column'
-import { AddColumn } from '../../AddColumn/AddColumn'
+import Column from '../Column/Column'
+import { AddColumn } from '../AddColumn/AddColumn'
 
 export const Board = () => {
   const { id } = useParams()

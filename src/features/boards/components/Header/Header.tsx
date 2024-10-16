@@ -1,10 +1,9 @@
 import { useModal } from '@/hooks/useModal'
-import { DotsButton } from '@components'
-import { IBoardsApiResponse } from '@/features/boards/model/boardsApiSlice.types'
+import { DotsButton, Button } from '@components'
 
 import { Wrapper, ButtonContainer, TitleButtonContainer } from './Header.styles'
 
-import { Button } from '../Button/Button'
+import { IBoardsApiResponse } from '../../api/boardsApiSlice.types'
 import BoardPopup from '../BoardPopup/BoardPopup'
 
 interface IHeaderProps {

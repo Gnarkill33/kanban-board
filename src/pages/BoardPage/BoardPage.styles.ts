@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import styled from 'styled-components'
 
-import { colors } from '@/vars/colors'
+import { colors } from '@app/styles/colors'
 import eye from '@assets/icons/eye.svg'
 
 export const Container = styled.div`

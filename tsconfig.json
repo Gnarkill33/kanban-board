@@ -26,10 +26,7 @@
       "@hooks": ["hooks/index.ts"],
       "@pages": ["pages/index.ts"],
       "@utils": ["utils/index.ts"],
-      "@vars/*": ["vars/*"],
-      "@assets/*": ["assets/*"],
-      "@constants": ["constants/index.ts"],
-      "@models": ["models/index.ts"]
+      "@assets/*": ["assets/*"]
     }
   },
   "include": ["src/**/*", "eslint-rules/**/*", "vite.config.ts", "eslint-custom-rules"]

@@ -1,6 +1,6 @@
 import { Logo } from '@components'
 import { useGetBoardsQuery } from '@features/boards/api/boardsApiSlice'
-import { AddBoardModal } from '@features/boards/AddBoardModal/AddBoardModal'
+import { AddBoardModal } from '@/features/boards/modals/AddBoardModal/AddBoardModal'
 import { useModal } from '@/hooks/useModal'
 
 import {

@@ -1,4 +1,4 @@
-import { ISubtask } from '../model/boardsApiSlice.types'
+import { ISubtask } from '../../api/boardsApiSlice.types'
 
 export interface ITask {
   id: string

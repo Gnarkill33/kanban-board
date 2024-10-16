@@ -2,9 +2,10 @@ import { useFieldArray, useForm } from 'react-hook-form'
 
 import { useUpdateBoardMutation } from '@features/boards/api/boardsApiSlice'
 import { Button, Input, ModalWrapper } from '@/components'
-import { IBoardsApiResponse } from '@features/boards/model/boardsApiSlice.types'
 
 import { ColumnContainer, Form, Title } from './EditBoardModal.styles'
+
+import { IBoardsApiResponse } from '../../api/boardsApiSlice.types'
 
 interface IEditBoardModalProps {
   boardData: IBoardsApiResponse

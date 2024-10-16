@@ -18,8 +18,8 @@ import {
   ButtonInPopup,
 } from './TaskDetailModal.styles'
 
-import { TotalSubtasks } from '../Task/Task.styles'
-import { IBoardsApiResponse, ISubtask, ITask } from '../model/boardsApiSlice.types'
+import { TotalSubtasks } from '../../components/Task/Task.styles'
+import { IBoardsApiResponse, ISubtask, ITask } from '../../api/boardsApiSlice.types'
 
 interface ITaskDetailModalProps {
   task: ITask

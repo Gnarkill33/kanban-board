@@ -1,6 +1,6 @@
 import styled, { keyframes } from 'styled-components'
 
-import { colors } from '@/vars/colors'
+import { colors } from '@app/styles/colors'
 
 const fadeIn = keyframes`
   from { opacity: 0; }

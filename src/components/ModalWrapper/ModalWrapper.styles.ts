@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { colors } from '@vars/colors'
+import { colors } from '@app/styles/colors'
 
 export const Overlay = styled.div`
   display: flex;

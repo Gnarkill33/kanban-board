@@ -5,8 +5,8 @@ import { useGetBoardByIdQuery } from '@features/boards/api/boardsApiSlice'
 
 import { TaskWrapper, Title, TotalSubtasks } from './Task.styles'
 
-import TaskDetailModal from '../TaskDetailModal/TaskDetailModal'
-import { IBoardsApiResponse, ITask } from '../model/boardsApiSlice.types'
+import TaskDetailModal from '../../modals/TaskDetailModal/TaskDetailModal'
+import { IBoardsApiResponse, ITask } from '../../api/boardsApiSlice.types'
 interface ITaskProps {
   task: ITask
   boardData: IBoardsApiResponse

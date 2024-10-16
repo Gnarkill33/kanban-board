@@ -1,5 +1,4 @@
 export * from './Button/Button'
-export * from './Header/Header'
 export * from './Input/Input'
 export * from './Logo/Logo'
 export * from '@features/user/components/LoginForm/LoginForm'

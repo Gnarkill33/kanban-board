@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { colors } from '@vars/colors'
+import { colors } from '@app/styles/colors'
 import checkMark from '@assets/icons/check-mark.svg'
 
 export const CheckboxInput = styled.input.attrs({ type: 'checkbox' })<{ checked: boolean }>`

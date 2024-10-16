@@ -1,5 +1,5 @@
 import { Button, ModalWrapper } from '@/components'
-import { colors } from '@/vars/colors'
+import { colors } from '@app/styles/colors'
 
 import { ButtonContainer, DeleteBoardContainer, DeleteText } from './DeleteBoardModal.styles'
 

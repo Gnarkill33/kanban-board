@@ -2,7 +2,7 @@ import { MouseEvent } from 'react'
 
 import { UseFormRegister } from 'react-hook-form'
 
-import { FormValues } from '@/models'
+import { FormValues } from '@/features/user/User.types'
 
 import { LabelContainer, Title, InputContainer, DeleteButton, InputWrapper, ValidationWrapper } from './Input.styles'
 

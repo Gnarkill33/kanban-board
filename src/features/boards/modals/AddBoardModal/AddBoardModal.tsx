@@ -9,22 +9,24 @@ import { Button } from '@/components/Button/Button'
 import { ColumnContainer } from './AddBoardModal.styles'
 import { FormValues } from './AddBoardModal.types'
 
-import { useCreateBoardMutation } from '../api/boardsApiSlice'
+import { useCreateBoardMutation } from '../../api/boardsApiSlice'
 
 interface AddBoardProps {
   closeModal: (event?: MouseEvent<HTMLDivElement>) => void
 }
 
 export const AddBoardModal = ({ closeModal }: AddBoardProps) => {
-  const { control,
+  const {
+    control,
     register,
     formState: { errors },
-    handleSubmit } = useForm<FormValues>({
-      defaultValues: {
-        boardName: '',
-        columns: [{ title: 'Бэклог' }, { title: 'В работе' }],
-      },
-    })
+    handleSubmit,
+  } = useForm<FormValues>({
+    defaultValues: {
+      boardName: '',
+      columns: [{ title: 'Бэклог' }, { title: 'В работе' }],
+    },
+  })
 
   const { fields, append, remove } = useFieldArray({
     control,

@@ -17,6 +17,7 @@ export const colors = {
   verylightGrey: '#828FA340',
   moderatelyTurquoise: '#49c4e5',
   silverGrey: '#828Fa3',
+  silverLight: '#e9effA',
   lightBlue: '#364e7e40',
   shadow: 'rgba(54, 78, 126, 0.25)',
 }

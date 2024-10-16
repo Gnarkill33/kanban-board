@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { colors } from '@vars/colors'
+import { colors } from '@app/styles/colors'
 import sunIcon from '@assets/icons/sun-icon.svg'
 import moonIcon from '@assets/icons/moon-icon.svg'
 

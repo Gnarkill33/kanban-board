@@ -1,7 +1,7 @@
 import { ColumnWrapper, ColumnTitle, Dot, TitleWrapper } from './Column.styles'
 
 import Task from '../Task/Task'
-import { IBoardsApiResponse, ITask } from '../model/boardsApiSlice.types'
+import { IBoardsApiResponse, ITask } from '../../api/boardsApiSlice.types'
 
 interface IColumnProps {
   title: string

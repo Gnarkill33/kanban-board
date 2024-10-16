@@ -1,8 +1,7 @@
 import styled from 'styled-components'
 
 import closeBtn from '@assets/icons/close-icon.svg'
-
-import { colors } from '../../vars/colors'
+import { colors } from '@app/styles/colors'
 
 export const LabelContainer = styled.label`
   position: relative;

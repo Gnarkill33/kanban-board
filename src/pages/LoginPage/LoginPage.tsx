@@ -6,7 +6,7 @@ import { Logo } from '@components'
 import { useAppDispatch } from '@/app/hooks'
 import { useLoginUserMutation, useRegisterUserMutation } from '@features/user/userApiSlice'
 import { addAuthUser } from '@features/user/userSlice'
-import { FormValues } from '@models'
+import { FormValues } from '@/features/user/User.types'
 import { LoginForm, RegisterForm } from '@features/user/components'
 
 import { ToggleButton, Container, ContainerLinks, Wrapper, AppLogo } from './LoginPage.styles'

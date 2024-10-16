@@ -2,7 +2,7 @@ import { createApi } from '@reduxjs/toolkit/query/react'
 
 import { axiosBaseQuery } from '@app/axiosBaseQuery'
 
-import { TasksApiResponse } from '../Task/Task.types'
+import { TasksApiResponse } from '../components/Task/Task.types'
 
 export const taskApiSlice = createApi({
   baseQuery: axiosBaseQuery({ endPointSuffix: `tasks` }),

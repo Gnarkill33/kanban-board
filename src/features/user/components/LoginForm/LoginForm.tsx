@@ -1,8 +1,9 @@
 import { useForm } from 'react-hook-form'
 
 import { Input, Button } from '@components'
-import { FormValues } from '@/models'
 import { Wrapper } from '@features/user/components/'
+
+import { FormValues } from '../../User.types'
 
 interface ILoginFormProps {
   isLoading: boolean
@@ -37,7 +38,7 @@ export const LoginForm = ({ isLoading, sendAuth }: ILoginFormProps) => {
         <Button
           title='Войти'
           isDisabled={isLoading}
-          size="L"
+          size='L'
         />
       </Wrapper>
     </form>
