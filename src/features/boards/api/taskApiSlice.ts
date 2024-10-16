@@ -19,7 +19,14 @@ export const taskApiSlice = createApi({
         data: updatedData.field,
       }),
     }),
+    moveTask: build.mutation({
+      query: updatedData => ({
+        url: `move-task/${updatedData.id}`,
+        method: 'PATCH',
+        data: updatedData,
+      }),
+    }),
   }),
 })
 
-export const { useGetTasksQuery, useUpdateTaskStatusMutation } = taskApiSlice
+export const { useGetTasksQuery, useUpdateTaskStatusMutation, useMoveTaskMutation } = taskApiSlice

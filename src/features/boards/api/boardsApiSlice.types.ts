@@ -18,9 +18,9 @@ export interface ISubtask {
 export interface IColumn {
   title: string
   description: string
-  id?: string
-  boardId?: string
-  tasks?: ITask[]
+  id: string
+  boardId: string
+  tasks: ITask[]
 }
 
 export interface IBoardShares {

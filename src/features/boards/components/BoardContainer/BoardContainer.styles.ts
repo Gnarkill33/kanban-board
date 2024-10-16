@@ -13,9 +13,9 @@ export const Container = styled.section<{
   width: 100%;
   height: ${props => (props.type === 'emptyProject' ? '100vh' : 'calc(100vh - 96px)')};
   display: flex;
-  gap: 24px;
+  gap: 20px;
   overflow-x: auto;
-  padding-left: ${props => (props.$isSidebarOpened ? '324px' : '24px')};
+  padding-left: ${props => (props.$isSidebarOpened ? '320px' : '20px')};
   padding-right: 24px;
   padding-bottom: 50px;
   transition: padding-left 0.7s ease-out;

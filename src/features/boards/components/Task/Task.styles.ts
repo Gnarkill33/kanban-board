@@ -1,8 +1,9 @@
 import styled from 'styled-components'
+import { motion } from 'framer-motion'
 
 import { colors } from '@app/styles/colors'
 
-export const TaskWrapper = styled.div`
+export const TaskWrapper = styled(motion.div)`
   padding: 23px 16px;
   width: 280px;
   height: fit-content;

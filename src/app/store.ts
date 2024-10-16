@@ -7,11 +7,13 @@ import { authUserApiSlice } from '@features/user/userApiSlice'
 import { taskApiSlice } from '@features/boards/api/taskApiSlice'
 import { subtaskApiSlice } from '@/features/boards/api/subtaskApiSlice'
 import userReducer from '@features/user/userSlice'
+import columnsReducer from '@/features/boards/components/Board/columnsSlice'
 import appReducer from '@app/appSlice'
 
 const rootReducer = combineSlices(boardsApiSlice, taskApiSlice, subtaskApiSlice, authUserApiSlice, {
   user: userReducer,
   app: appReducer,
+  columns: columnsReducer,
 })
 
 export type RootState = ReturnType<typeof rootReducer>
