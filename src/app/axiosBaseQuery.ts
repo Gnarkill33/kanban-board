@@ -19,6 +19,9 @@ export const axiosBaseQuery =
       })
       return result
     } catch (err) {
+      if ((err as { response?: { status?: number } })?.response?.status === 401) {
+        window.location.href = 'http://' + window.location.href.split('/')[2] + '/login'
+      }
       return {
         error: {
           // @ts-ignore
