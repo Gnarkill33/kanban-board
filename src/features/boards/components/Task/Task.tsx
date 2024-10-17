@@ -18,29 +18,32 @@ const Task = ({ task, boardData, onDragStart }: ITaskProps) => {
   const { subtasks } = task
   const { id } = useParams()
   const { refetch } = useGetBoardByIdQuery(id ?? '')
+
   const { modalIsOpen, openModal, closeModal } = useModal({ onClose: refetch })
 
   return (
-    <TaskWrapper
-      layout
-      layoutId={task.id}
-      draggable
-      onClick={openModal}
-      // @ts-ignore
-      onDragStart={event => onDragStart(event, task)}
-    >
-      <Title>{task.title}</Title>
-      <TotalSubtasks>
-        {subtasks.filter(subtask => subtask.isDone).length} из {subtasks.length} подзадач
-      </TotalSubtasks>
+    <>
       {modalIsOpen && (
         <TaskDetailModal
           task={task}
           boardData={boardData}
-          onClose={closeModal}
+          closeModal={closeModal}
         />
       )}
-    </TaskWrapper>
+      <TaskWrapper
+        layout
+        layoutId={task.id}
+        draggable
+        onClick={openModal}
+        // @ts-ignore
+        onDragStart={event => onDragStart(event, task)}
+      >
+        <Title>{task.title}</Title>
+        <TotalSubtasks>
+          {subtasks.filter(subtask => subtask.isDone).length} из {subtasks.length} подзадач
+        </TotalSubtasks>
+      </TaskWrapper>
+    </>
   )
 }
 

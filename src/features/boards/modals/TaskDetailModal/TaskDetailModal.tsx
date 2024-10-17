@@ -2,11 +2,11 @@ import { useRef, useState } from 'react'
 
 import Select, { SingleValue } from 'react-select'
 
-import { useClickOutside } from '@/hooks/useClickOutside'
 import { useModal } from '@/hooks/useModal'
 import { ModalWrapper } from '@/components'
 import { Checkbox } from '@/components/Checkbox/Checkbox'
 import { useUpdateTaskStatusMutation } from '@features/boards/api/taskApiSlice'
+import { useClickOutside } from '@/hooks/useClickOutside'
 
 import {
   ContainerSubtasks,
@@ -24,7 +24,7 @@ import { IBoardsApiResponse, ISubtask, ITask } from '../../api/boardsApiSlice.ty
 interface ITaskDetailModalProps {
   task: ITask
   boardData: IBoardsApiResponse
-  onClose: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+  closeModal: () => void
 }
 
 type OptionType = {
@@ -32,7 +32,7 @@ type OptionType = {
   label: string | null
 }
 
-const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) => {
+const TaskDetailModal = ({ task, boardData, closeModal }: ITaskDetailModalProps) => {
   const { status, description, title, subtasks, id } = task
   const { columns } = boardData
 
@@ -61,21 +61,21 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
     await updateTaskData({ field: { status: selectedStatus, subtasks: subtasksState }, id })
   }
 
-  const { modalIsOpen, openModal, closeModal } = useModal({ onClose() {} })
+  const { modalIsOpen: popupIsOpen, openModal: openPopup, closeModal: closePopup } = useModal({})
 
   const popupRef = useRef<HTMLDivElement>(null)
 
-  useClickOutside(popupRef, closeModal)
+  useClickOutside(popupRef, closePopup)
 
   return (
     <ModalWrapper
       title={title}
-      closeModal={onClose}
+      closeModal={closeModal}
       withDotsBtn
-      onDotsBtnClick={modalIsOpen ? closeModal : openModal}
+      onDotsBtnClick={popupIsOpen ? closePopup : openPopup}
     >
       <TaskDetailWrapper>
-        {modalIsOpen && (
+        {popupIsOpen && (
           <Popup ref={popupRef}>
             <ButtonInPopup $isWarning={false}>Редактировать задачу</ButtonInPopup>
             <ButtonInPopup $isWarning>Удалить задачу</ButtonInPopup>
