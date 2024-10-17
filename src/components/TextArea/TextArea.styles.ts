@@ -23,6 +23,5 @@ export const TextAreaContainer = styled.textarea`
   line-height: 23px;
   border-radius: 4px;
   border: 1px solid ${colors.verylightGrey};
-  cursor: pointer;
   outline-color: ${colors.mainPurple};
 `

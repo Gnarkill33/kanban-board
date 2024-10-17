@@ -9,6 +9,9 @@ export const taskApiSlice = createApi({
   reducerPath: 'taskApi',
   tagTypes: ['Task'],
   endpoints: build => ({
+    createTask: build.mutation({
+      query: newTaskData => ({ url: '/create-with-subtasks', method: 'POST', data: newTaskData }),
+    }),
     getTasks: build.query<TasksApiResponse, void>({
       query: columnId => ({ url: `by-column/${columnId}` }),
     }),
@@ -29,4 +32,4 @@ export const taskApiSlice = createApi({
   }),
 })
 
-export const { useGetTasksQuery, useUpdateTaskStatusMutation, useMoveTaskMutation } = taskApiSlice
+export const { useCreateTaskMutation, useGetTasksQuery, useUpdateTaskStatusMutation, useMoveTaskMutation } = taskApiSlice

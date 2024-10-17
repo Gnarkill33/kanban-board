@@ -1,10 +1,14 @@
+import { useParams } from 'react-router-dom'
+
 import { useModal } from '@/hooks/useModal'
-import { DotsButton, Button } from '@components'
+import { Button, DotsButton } from '@components'
 
 import { Wrapper, ButtonContainer, TitleButtonContainer } from './Header.styles'
 
-import { IBoardsApiResponse } from '../../api/boardsApiSlice.types'
 import BoardPopup from '../BoardPopup/BoardPopup'
+import { AddTaskModal } from '../../modals/AddTaskModal/AddTaskModal'
+import { IBoardsApiResponse } from '../../api/boardsApiSlice.types'
+import { useGetBoardByIdQuery } from '../../api/boardsApiSlice'
 
 interface IHeaderProps {
   boardData: IBoardsApiResponse
@@ -12,9 +16,22 @@ interface IHeaderProps {
 
 export const Header = ({ boardData }: IHeaderProps) => {
   const { modalIsOpen, openModal, closeModal } = useModal({})
-
+  const { id } = useParams()
+  const { refetch } = useGetBoardByIdQuery(id ?? '')
+  const {
+    modalIsOpen: addTaskModalIsOpen,
+    openModal: openAddTaskModal,
+    closeModal: closeAddTaskModal,
+  } = useModal({ onClose: refetch })
   return (
     <Wrapper>
+      {addTaskModalIsOpen && (
+        <AddTaskModal
+          boardData={boardData}
+          closeModal={closeAddTaskModal}
+        />
+      )}
+
       <div style={{ width: '300px' }}>{/* картинка */}</div>
       <TitleButtonContainer>
         <div>{boardData.title}</div>
@@ -23,6 +40,7 @@ export const Header = ({ boardData }: IHeaderProps) => {
             title='Добавить задачу'
             type='submit'
             isDisabled={false}
+            onClick={openAddTaskModal}
           />
           <div style={{ position: 'relative' }}>
             <DotsButton onClick={modalIsOpen ? closeModal : openModal} />
