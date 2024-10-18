@@ -4,6 +4,7 @@ export const useClickOutside = (ref: React.RefObject<HTMLElement>, callback: () 
   const handleClick = (e: globalThis.MouseEvent) => {
     // @ts-ignore
     if (ref.current && !ref.current.contains(e.target)) {
+      e.stopPropagation()
       callback()
     }
   }
