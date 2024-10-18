@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom'
+
 import { Logo } from '@components'
 import { useGetBoardsQuery } from '@features/boards/api/boardsApiSlice'
 import { AddBoardModal } from '@/features/boards/modals/AddBoardModal/AddBoardModal'
@@ -35,7 +37,7 @@ export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
   if (isSuccess) {
     return (
       <>
-        {modalIsOpen && <AddBoardModal closeModal={closeModal} />}
+        {modalIsOpen && createPortal(<AddBoardModal closeModal={closeModal} />, document.body)}
         <SidebarContainer>
           <LogoLink to='/'>
             <Logo />
@@ -52,7 +54,12 @@ export const Sidebar = ({ toggleVisibleSidebar }: ISidebarProps) => {
               ))}
             </ul>
           </nav>
-          <NewBoardButton onClick={openModal}>
+          <NewBoardButton
+            onClick={() => {
+              openModal()
+              document.body.style.overflow = 'hidden'
+            }}
+          >
             <IconBoard />
             Создать новую доску
           </NewBoardButton>

@@ -21,8 +21,13 @@ export const ModalWrapper: FunctionComponent<ModalWrapperProps> = ({
   titleColor,
   children,
 }) => {
+  const closeModalHandler = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    closeModal?.(e)
+    document.body.style.overflow = 'visible'
+  }
+
   return (
-    <Overlay onClick={closeModal}>
+    <Overlay onClick={e => closeModalHandler(e)}>
       <Container>
         <TitleWrapper>
           <Title color={titleColor}>{title}</Title>
