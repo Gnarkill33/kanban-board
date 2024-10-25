@@ -27,7 +27,7 @@ const Task = ({ task, boardData, onDragStart }: ITaskProps) => {
         <TaskDetailModal
           task={task}
           boardData={boardData}
-          closeModal={closeModal}
+          onClose={closeModal}
         />
       )}
       <TaskWrapper

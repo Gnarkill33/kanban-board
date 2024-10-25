@@ -109,7 +109,7 @@ export const AddTaskModal = ({ boardData, closeModal }: IAddTaskModalProps) => {
             <Controller
               control={control}
               name='status'
-              render={({ field: { onChange, value, name, ref } }) => {
+              render={({ field: { onChange, value, ref } }) => {
                 return (
                   <SelectComponent
                     title='Статус'

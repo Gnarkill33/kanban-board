@@ -36,7 +36,7 @@ export const Button = ({
       type={type}
       $secondary={secondary}
       $destructive={destructive}
-      marginBottom={marginBottom}
+      $marginBottom={marginBottom}
       onClick={buttonHandler}
       $size={size}
     >

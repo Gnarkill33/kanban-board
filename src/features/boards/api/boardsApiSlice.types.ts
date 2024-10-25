@@ -9,10 +9,10 @@ export interface ITask {
 
 export interface ISubtask {
   id: string
-  taskId: string
   title: string
-  description: string
   isDone: boolean
+  description?: string
+  taskId?: string
 }
 
 export interface IColumn {
