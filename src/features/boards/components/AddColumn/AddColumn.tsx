@@ -8,7 +8,8 @@ export const AddColumn = () => {
             <AddButtonContainer>
                 <Button
                     title='+ Новая колонка'
-                    isDisabled={false} />
+                    isDisabled={false}
+                    isTransparent />
             </AddButtonContainer>
         </AddColumnWrapper>
     )

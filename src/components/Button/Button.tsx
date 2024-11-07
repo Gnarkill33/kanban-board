@@ -5,6 +5,7 @@ export interface IButtonProps {
   isDisabled: boolean
   width?: string
   secondary?: boolean
+  isTransparent?: boolean
   destructive?: boolean
   size?: 'S' | 'L'
   marginBottom?: string
@@ -18,6 +19,7 @@ export const Button = ({
   isDisabled,
   type = 'submit',
   secondary = false,
+  isTransparent = false,
   destructive = false,
   size = 'S',
   marginBottom,
@@ -35,6 +37,7 @@ export const Button = ({
       disabled={isDisabled}
       type={type}
       $secondary={secondary}
+      $isTransparent={isTransparent}
       $destructive={destructive}
       $marginBottom={marginBottom}
       onClick={buttonHandler}
