@@ -6,6 +6,7 @@ export const ButtonContainer = styled.button<{
   $size: 'S' | 'L'
   $secondary: boolean
   $destructive: boolean
+  $isTransparent: boolean
   $marginBottom?: string
   width?: string
   disabled?: boolean
@@ -28,6 +29,14 @@ export const ButtonContainer = styled.button<{
       background-color: ${colors.secondaryPurpleLight};
       color: ${colors.mainPurple};
     `}
+    ${props =>
+      props.$isTransparent &&
+      css`
+        background-color: transparent;
+        color: ${colors.mediumGrey};
+        font-size: 24px;
+      `
+    }
   margin-bottom: ${props => props.$marginBottom}px;
 
   &:hover {
