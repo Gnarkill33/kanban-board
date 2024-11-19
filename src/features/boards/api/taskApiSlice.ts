@@ -1,4 +1,4 @@
-import { createApi } from '@reduxjs/toolkit/query/react'
+import { createApi  } from '@reduxjs/toolkit/query/react'
 
 import { axiosBaseQuery } from '@app/axiosBaseQuery'
 
@@ -29,7 +29,14 @@ export const taskApiSlice = createApi({
         data: updatedData,
       }),
     }),
+    deleteTask: build.mutation({
+      query: ({ taskId, columnId }) => ({
+        url: `${taskId}`,
+        method: 'DELETE',
+        data: { columnId }
+      }),
+    }),
   }),
 })
 
-export const { useCreateTaskMutation, useGetTasksQuery, useUpdateTaskStatusMutation, useMoveTaskMutation } = taskApiSlice
+export const { useCreateTaskMutation, useGetTasksQuery, useUpdateTaskStatusMutation, useMoveTaskMutation, useDeleteTaskMutation } = taskApiSlice

@@ -7,31 +7,32 @@ export const Overlay = styled.div`
 `
 
 export const Modal = styled.div`
-  width: calc(100% - 300px);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 32px 0 24px;
-  font-size: 24px;
 `
 
-export const Header = styled.div`
+export const ModalButtons = styled.div`
   display: flex;
-  align-items: center;
-  gap: 28px;
+  justify-content: space-between;
 `
-export const Message = styled.div`
+
+export const Button = styled.button`
   display: flex;
   align-items: center;
-  gap: 28px;
- `
-export const Footer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 28px;
+  margin-right: 16px;
 `
-export const Button = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 28px;
+
+export const ModalTitle = styled.p`
+  margin-bottom: 27px;
+  font-size: 13px;
+  color: rgb(130, 143, 163);
+  line-height: 1.8;
+  font-family: 'Plus Jakarta Sans;
+  font-weight: 400;
 `
+
+
+
+
+

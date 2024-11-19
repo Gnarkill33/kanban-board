@@ -22,12 +22,19 @@ export const ButtonContainer = styled.button<{
     props.$destructive &&
     css`
       background-color: ${colors.red};
+      &:hover {
+        opacity: 0.7;
+      }
     `}
   ${props =>
     props.$secondary &&
     css`
       background-color: ${colors.secondaryPurpleLight};
       color: ${colors.mainPurple};
+      &:hover {
+        background-color: ${colors.secondaryPurpleHover};
+        color: ${colors.mainPurple};
+      }
     `}
     ${props =>
       props.$isTransparent &&
@@ -40,8 +47,9 @@ export const ButtonContainer = styled.button<{
   margin-bottom: ${props => props.$marginBottom}px;
 
   &:hover {
-    opacity: 0.7;
-  }
+        opacity: 0.7;
+      }
+
   &:active {
     opacity: 0.5;
   }
