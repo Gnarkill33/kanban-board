@@ -60,7 +60,6 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
 
   useClickOutside(popupRef, closePopup)
 
-
   //  Открытие модального окна Delete Modal
   const openDeleteTaskModal = () => {
     setDetailModalOpen(false);
@@ -68,9 +67,8 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
   };
 
   // Закрытие окна Delete Modal
-  const closeDeleteModal = () => {
-    setDeleteModalOpen(false);
-    closePopup();
+  const closeDeleteModal = (event?: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    onClose(event as React.MouseEvent<HTMLDivElement, MouseEvent>);
   };
 
   // удаление задачи
