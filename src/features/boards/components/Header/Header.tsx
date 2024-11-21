@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 
+import { useAppSelector } from '@/app/hooks'
 import { useModal } from '@/hooks/useModal'
 import { Button, DotsButton } from '@components'
 
@@ -23,16 +24,17 @@ export const Header = ({ boardData }: IHeaderProps) => {
     openModal: openAddTaskModal,
     closeModal: closeAddTaskModal,
   } = useModal({ onClose: refetch })
+
+  const { app } = useAppSelector(state => state.app)
+
   return (
-    <Wrapper>
+    <Wrapper $isSidebarOpened={app.isVisibleSidebar}>
       {addTaskModalIsOpen && (
         <AddTaskModal
           boardData={boardData}
           closeModal={closeAddTaskModal}
         />
       )}
-
-      <div style={{ width: '300px' }}>{/* картинка */}</div>
       <TitleButtonContainer>
         <div>{boardData.title}</div>
         <ButtonContainer>

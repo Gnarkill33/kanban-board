@@ -15,6 +15,7 @@ export const Container = styled.section<{
   display: flex;
   gap: 20px;
   overflow-x: auto;
+  padding-top: 96px;
   padding-left: ${props => (props.$isSidebarOpened ? '320px' : '20px')};
   padding-right: 24px;
   padding-bottom: 50px;
