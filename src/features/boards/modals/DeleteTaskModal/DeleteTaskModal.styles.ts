@@ -1,5 +1,7 @@
 import styled from 'styled-components'
 
+import { colors } from '@app/styles/colors'
+
 export const Overlay = styled.div`
   width: 100%;
   height: 96px;
@@ -26,13 +28,8 @@ export const Button = styled.button`
 export const ModalTitle = styled.p`
   margin-bottom: 27px;
   font-size: 13px;
-  color: rgb(130, 143, 163);
+  color: mediumGrey;
   line-height: 1.8;
-  font-family: 'Plus Jakarta Sans;
   font-weight: 400;
+  color: ${colors.mediumGrey};
 `
-
-
-
-
-

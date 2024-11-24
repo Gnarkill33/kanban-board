@@ -27,15 +27,15 @@ import { IFormValues } from '../AddTaskModal/AddTaskModal.types'
 interface ITaskDetailModalProps {
   task: ITask
   boardData: IBoardsApiResponse
-  onClose: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+  openModal: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+  onClose: () => void
 }
 
 const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) => {
   const { description, title, subtasks, id, columnId } = task
-  const [isDetailModalOpen, setDetailModalOpen] = useState(true);
-  const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
+  
   const { columns } = boardData
-  const [deleteTask] = useDeleteTaskMutation();
+  const [deleteTask] = useDeleteTaskMutation()
   const { control } = useForm<IFormValues>({
     defaultValues: {
       status: '',
@@ -55,107 +55,105 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
   }
 
   const { modalIsOpen: popupIsOpen, openModal: openPopup, closeModal: closePopup } = useModal({})
+  const { modalIsOpen: deleteTaskModalIsOpen, openModal: openDeleteTaskModal, closeModal: closeDeleteTaskModal } = useModal({})
 
   const popupRef = useRef<HTMLDivElement>(null)
 
   useClickOutside(popupRef, closePopup)
 
-  //  Открытие модального окна Delete Modal
-  const openDeleteTaskModal = () => {
-    setDetailModalOpen(false);
-    setDeleteModalOpen(true);
-  };
-
-  // Закрытие окна Delete Modal
-  const closeDeleteModal = (event?: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    onClose(event as React.MouseEvent<HTMLDivElement, MouseEvent>);
-  };
-
   // удаление задачи
   const handleDeleteTask = async () => {
     try {
-      const taskId = task.id;
-      const columnId = task.columnId;
-      await deleteTask({ taskId, columnId });
+      const { id, columnId } = task
+      await deleteTask({ id, columnId })
+      onClose()
     } catch (error) {
-      console.error("Error:", error);
+      console.error('Error:', error)
     }
-  };
-
-  if(isDeleteModalOpen && !isDetailModalOpen)
-    return (
-    <DeleteTaskModal
-       taskId={id}
-       title={title}
-       openModal={isDeleteModalOpen}
-       onClose={closeDeleteModal}
-       onDelete={handleDeleteTask}
-    />
-  )
-
+    closePopup();
+  }
   return (
     <ModalWrapper
       title={title}
       closeModal={onClose}
       withDotsBtn
-      onDotsBtnClick={popupIsOpen ? closePopup : openPopup}>
+      onDotsBtnClick={popupIsOpen ? closePopup : openPopup}
+    >
+    <>
+      {deleteTaskModalIsOpen && (
+        <DeleteTaskModal
+          taskId={id}
+          title={title}
+          onClose={closeDeleteTaskModal}
+          onDelete={handleDeleteTask}
+        />
+      )}
       <form>
-      <TaskDetailWrapper>
-        {popupIsOpen && (
-          <Popup ref={popupRef}>
-            <ButtonInPopup $isWarning={false}>Редактировать задачу</ButtonInPopup>
-            <ButtonInPopup $isWarning onClick={openDeleteTaskModal}>Удалить задачу</ButtonInPopup>
-          </Popup>
-        )}
-        <Description>{description}</Description>
-        <ContainerSubtasks>
-          <TotalSubtasks>
-            {subtasksState.filter(subtask => subtask.isDone).length} из {subtasksState.length} подзадач{' '}
-          </TotalSubtasks>
-          <Subtasks>
-            {subtasksState.map(subtask => (
-              <Checkbox
-                key={subtask.id}
-                title={subtask.title}
-                isChecked={subtask.isDone}
-                onChange={() => {
-                  const updatedSubtasks = subtasksState.map(prevSubtask => {
-                    return {
-                      id: prevSubtask.id,
-                      title: prevSubtask.title,
-                      isDone: prevSubtask.id === subtask.id ? !prevSubtask.isDone : prevSubtask.isDone,
-                    }
-                  })
-                  setSubtasksState(updatedSubtasks)
-                  updateSubtaskStatusHandler(columnId, updatedSubtasks)
+        <TaskDetailWrapper>
+          {popupIsOpen && (
+            <Popup ref={popupRef}>
+              <ButtonInPopup $isWarning={false}>Редактировать задачу</ButtonInPopup>
+              <ButtonInPopup
+                $isWarning
+                onClick={() => {
+                  closePopup();
+                  openDeleteTaskModal();
                 }}
-              />
-            ))}
-          </Subtasks>
-        </ContainerSubtasks>
-        <Status>
-          <Controller
-            control={control}
-            name='status'
-            render={({ field: { onChange, value, ref } }) => {
-              return (
-                <SelectComponent
-                  title='Статус'
-                  ref={ref}
-                  options={columns}
-                  defaultValue={columns?.find(c => c.id === columnId)}
-                  value={columns?.find(c => c.id === value)}
-                  onChange={(currentId: string) => {
-                    changeStatusHandler(currentId, subtasksState)
-                    onChange(currentId)
+              >
+                Удалить задачу
+              </ButtonInPopup>
+            </Popup>
+          )}
+          <Description>{description}</Description>
+          <ContainerSubtasks>
+            <TotalSubtasks>
+              {subtasksState.filter(subtask => subtask.isDone).length} из {subtasksState.length} подзадач{' '}
+            </TotalSubtasks>
+            <Subtasks>
+              {subtasksState.map(subtask => (
+                <Checkbox
+                  key={subtask.id}
+                  title={subtask.title}
+                  isChecked={subtask.isDone}
+                  onChange={() => {
+                    const updatedSubtasks = subtasksState.map(prevSubtask => {
+                      return {
+                        id: prevSubtask.id,
+                        title: prevSubtask.title,
+                        isDone: prevSubtask.id === subtask.id ? !prevSubtask.isDone : prevSubtask.isDone,
+                      }
+                    })
+                    setSubtasksState(updatedSubtasks)
+                    updateSubtaskStatusHandler(columnId, updatedSubtasks)
                   }}
                 />
-              )
-            }}
-          />
-        </Status>
-      </TaskDetailWrapper>
+              ))}
+            </Subtasks>
+          </ContainerSubtasks>
+          <Status>
+            <Controller
+              control={control}
+              name='status'
+              render={({ field: { onChange, value, ref } }) => {
+                return (
+                  <SelectComponent
+                    title='Статус'
+                    ref={ref}
+                    options={columns}
+                    defaultValue={columns?.find(c => c.id === columnId)}
+                    value={columns?.find(c => c.id === value)}
+                    onChange={(currentId: string) => {
+                      changeStatusHandler(currentId, subtasksState)
+                      onChange(currentId)
+                    }}
+                  />
+                )
+              }}
+            />
+          </Status>
+        </TaskDetailWrapper>
       </form>
+    </>
     </ModalWrapper>
   )
 }

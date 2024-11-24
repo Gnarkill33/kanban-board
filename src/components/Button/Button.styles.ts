@@ -37,18 +37,17 @@ export const ButtonContainer = styled.button<{
       }
     `}
     ${props =>
-      props.$isTransparent &&
-      css`
-        background-color: transparent;
-        color: ${colors.mediumGrey};
-        font-size: 24px;
-      `
-    }
+    props.$isTransparent &&
+    css`
+      background-color: transparent;
+      color: ${colors.mediumGrey};
+      font-size: 24px;
+    `}
   margin-bottom: ${props => props.$marginBottom}px;
 
   &:hover {
-        opacity: 0.7;
-      }
+    opacity: 0.7;
+  }
 
   &:active {
     opacity: 0.5;

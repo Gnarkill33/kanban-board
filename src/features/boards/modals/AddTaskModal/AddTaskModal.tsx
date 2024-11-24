@@ -46,7 +46,7 @@ export const AddTaskModal = ({ boardData, closeModal }: IAddTaskModalProps) => {
 
   const onSubmit = async (newTaskData: any) => {
     const newTask = {
-      columnId: newTaskData.status,
+      columnId: newTaskData.status || boardData.columns?.[0]?.id,
       title: newTaskData.taskName,
       description: newTaskData.description,
       subtasks: newTaskData.subtasks.map((subtask: any) =>

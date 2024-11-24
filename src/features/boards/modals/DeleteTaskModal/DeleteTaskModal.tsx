@@ -5,42 +5,51 @@ import { ModalWrapper } from '@/components'
 import { Modal, ModalTitle, ModalButtons } from './DeleteTaskModal.styles'
 
 interface DeleteTaskModalProps {
-  taskId: string;
-    title: string;
-    openModal: boolean;
-    onClose: () => void;
-    onDelete: () => void;
+  taskId: string
+  title: string
+  onClose: () => void
+  onDelete: () => void
 }
 
-export const DeleteTaskModal: React.FC<DeleteTaskModalProps> = ({ taskId, title, openModal, onClose, onDelete }) => {
-  if (!openModal) return null
-
+export const DeleteTaskModal: React.FC<DeleteTaskModalProps> = ({ taskId, title, onClose, onDelete }) => {
   const deleteTask = () => {
-    onDelete();
-    onClose();
+    onDelete()
+    onClose()
   }
 
-  const handleCancel = () => {
-    onClose();
-  };
-
   return (
-  <ModalWrapper
-    title={`Удалить задачу ${title}?`}
-    titleColor={colors.red}
-    closeModal={onClose}
-    withDotsBtn={false}
-  >
-    <Modal>
-      <div>
-      <ModalTitle>Вы уверены, что хотите удалить '{title}' и все её подзадачи? Это действие невозможно будет отменить.</ModalTitle>
-      <ModalButtons>
-        <Button title='Отмена' width='200' size='L' secondary isDisabled={false} onClick={handleCancel} />
-        <Button title='Удалить' width='200' size='L' destructive isDisabled={false} onClick={deleteTask}/>
-      </ModalButtons>
-      </div>
-    </Modal>
-  </ModalWrapper>
+    <ModalWrapper
+      title={`Удалить задачу ${title}?`}
+      titleColor={colors.red}
+      closeModal={onClose}
+      withDotsBtn={false}
+    >
+      <Modal>
+        <div>
+          <ModalTitle>
+            Вы уверены, что хотите удалить '{title}' и все её подзадачи? Это действие невозможно будет отменить.
+          </ModalTitle>
+          <ModalButtons>
+            <Button
+              title='Отмена'
+              width='200'
+              size='L'
+              secondary
+              isDisabled={false}
+              onClick={onClose}
+            />
+            <Button
+              title='Удалить'
+              width='200'
+              size='L'
+              destructive
+              isDisabled={false}
+              onClick={deleteTask}
+            />
+          </ModalButtons>
+        </div>
+      </Modal>
+    </ModalWrapper>
   )
 }
 export default DeleteTaskModal
