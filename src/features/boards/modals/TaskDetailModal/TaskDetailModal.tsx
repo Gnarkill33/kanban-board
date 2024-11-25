@@ -5,8 +5,10 @@ import { Controller, useForm } from 'react-hook-form'
 import { useClickOutside } from '@/hooks/useClickOutside'
 import { useModal } from '@/hooks/useModal'
 import { ModalWrapper, SelectComponent } from '@/components'
+import { DeleteTaskModal } from '@/features/boards/modals/DeleteTaskModal/DeleteTaskModal'
 import { Checkbox } from '@/components/Checkbox/Checkbox'
 import { useUpdateTaskStatusMutation } from '@features/boards/api/taskApiSlice'
+import { useDeleteTaskMutation } from '@/features/boards/api/taskApiSlice'
 
 import {
   ContainerSubtasks,
@@ -25,13 +27,15 @@ import { IFormValues } from '../AddTaskModal/AddTaskModal.types'
 interface ITaskDetailModalProps {
   task: ITask
   boardData: IBoardsApiResponse
-  onClose: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+  openModal: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+  onClose: () => void
 }
 
 const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) => {
   const { description, title, subtasks, id, columnId } = task
+  
   const { columns } = boardData
-
+  const [deleteTask] = useDeleteTaskMutation()
   const { control } = useForm<IFormValues>({
     defaultValues: {
       status: '',
@@ -51,11 +55,23 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
   }
 
   const { modalIsOpen: popupIsOpen, openModal: openPopup, closeModal: closePopup } = useModal({})
+  const { modalIsOpen: deleteTaskModalIsOpen, openModal: openDeleteTaskModal, closeModal: closeDeleteTaskModal } = useModal({})
 
   const popupRef = useRef<HTMLDivElement>(null)
 
   useClickOutside(popupRef, closePopup)
 
+  // удаление задачи
+  const handleDeleteTask = async () => {
+    try {
+      const { id, columnId } = task
+      await deleteTask({ id, columnId })
+      onClose()
+    } catch (error) {
+      console.error('Error:', error)
+    }
+    closePopup();
+  }
   return (
     <ModalWrapper
       title={title}
@@ -63,12 +79,29 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
       withDotsBtn
       onDotsBtnClick={popupIsOpen ? closePopup : openPopup}
     >
+    <>
+      {deleteTaskModalIsOpen && (
+        <DeleteTaskModal
+          taskId={id}
+          title={title}
+          onClose={closeDeleteTaskModal}
+          onDelete={handleDeleteTask}
+        />
+      )}
       <form>
         <TaskDetailWrapper>
           {popupIsOpen && (
             <Popup ref={popupRef}>
               <ButtonInPopup $isWarning={false}>Редактировать задачу</ButtonInPopup>
-              <ButtonInPopup $isWarning>Удалить задачу</ButtonInPopup>
+              <ButtonInPopup
+                $isWarning
+                onClick={() => {
+                  closePopup();
+                  openDeleteTaskModal();
+                }}
+              >
+                Удалить задачу
+              </ButtonInPopup>
             </Popup>
           )}
           <Description>{description}</Description>
@@ -120,6 +153,7 @@ const TaskDetailModal = ({ task, boardData, onClose }: ITaskDetailModalProps) =>
           </Status>
         </TaskDetailWrapper>
       </form>
+    </>
     </ModalWrapper>
   )
 }

@@ -22,26 +22,33 @@ export const ButtonContainer = styled.button<{
     props.$destructive &&
     css`
       background-color: ${colors.red};
+      &:hover {
+        opacity: 0.7;
+      }
     `}
   ${props =>
     props.$secondary &&
     css`
       background-color: ${colors.secondaryPurpleLight};
       color: ${colors.mainPurple};
+      &:hover {
+        background-color: ${colors.secondaryPurpleHover};
+        color: ${colors.mainPurple};
+      }
     `}
     ${props =>
-      props.$isTransparent &&
-      css`
-        background-color: transparent;
-        color: ${colors.mediumGrey};
-        font-size: 24px;
-      `
-    }
+    props.$isTransparent &&
+    css`
+      background-color: transparent;
+      color: ${colors.mediumGrey};
+      font-size: 24px;
+    `}
   margin-bottom: ${props => props.$marginBottom}px;
 
   &:hover {
     opacity: 0.7;
   }
+
   &:active {
     opacity: 0.5;
   }

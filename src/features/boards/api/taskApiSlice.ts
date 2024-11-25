@@ -29,7 +29,20 @@ export const taskApiSlice = createApi({
         data: updatedData,
       }),
     }),
+    deleteTask: build.mutation({
+      query: taskData => ({
+        url: `${taskData.id}`,
+        method: 'DELETE',
+        data: taskData,
+      }),
+    }),
   }),
 })
 
-export const { useCreateTaskMutation, useGetTasksQuery, useUpdateTaskStatusMutation, useMoveTaskMutation } = taskApiSlice
+export const {
+  useCreateTaskMutation,
+  useGetTasksQuery,
+  useUpdateTaskStatusMutation,
+  useMoveTaskMutation,
+  useDeleteTaskMutation,
+} = taskApiSlice
