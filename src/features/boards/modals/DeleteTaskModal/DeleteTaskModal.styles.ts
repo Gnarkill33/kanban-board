@@ -28,7 +28,6 @@ export const Button = styled.button`
 export const ModalTitle = styled.p`
   margin-bottom: 27px;
   font-size: 13px;
-  color: mediumGrey;
   line-height: 1.8;
   font-weight: 400;
   color: ${colors.mediumGrey};
