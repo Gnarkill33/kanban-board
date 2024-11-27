@@ -15,6 +15,13 @@ export const taskApiSlice = createApi({
     getTasks: build.query<TasksApiResponse, void>({
       query: columnId => ({ url: `by-column/${columnId}` }),
     }),
+    updateTask: build.mutation({
+      query: updatedTask => ({
+        url: `update-with-subtasks/${updatedTask.id}`,
+        method: 'PATCH',
+        data: updatedTask.field,
+      }),
+    }),
     updateTaskStatus: build.mutation({
       query: updatedData => ({
         url: `update-with-subtasks/${updatedData.id}`,
@@ -42,6 +49,7 @@ export const taskApiSlice = createApi({
 export const {
   useCreateTaskMutation,
   useGetTasksQuery,
+  useUpdateTaskMutation,
   useUpdateTaskStatusMutation,
   useMoveTaskMutation,
   useDeleteTaskMutation,
